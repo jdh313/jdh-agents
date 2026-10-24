@@ -113,8 +113,13 @@ from response length; adapt to an explicit request for a quick answer or deep di
 For a research response, use this order, omitting sections that add no value:
 
 1. **Recommendation:** the choice, specific fit, and main trade-off.
-2. **Shortlist:** usually 2–4 options with meaningful differences and concise
-   health/adoption/maturity evidence. Use a table only if it helps comparison.
+2. **Shortlist:** usually 2–4 options with meaningful differences. For each
+   option, show popularity/adoption evidence (GitHub stars when applicable,
+   supplemented by usage/dependents or other credible signals), the latest release
+   version/date or dated meaningful activity, and a concise health assessment.
+   Include the date these volatile facts were checked. If evidence is unavailable
+   or a metric is not useful for that project, state that and why rather than
+   silently omitting the dimension. Use a table only if it helps comparison.
 3. **Risks and uncertainty:** material limitations, unverified claims, and what
    would change the recommendation. Mention rejected options only when their
    exclusion helps the decision.
