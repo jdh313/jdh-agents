@@ -8,6 +8,7 @@ what ships. Never hand-edit the generated package subdirectories.
 | --- | --- | --- |
 | EM | `plugins/em/PACKAGE.pi.yaml` | `/skill:em-scope`, `/skill:em-lead` |
 | Workspaces | `plugins/workspaces/PACKAGE.pi.yaml` | `/skill:workspaces`; opt-in native jjx provider |
+| Software selection | `plugins/software-selection/PACKAGE.pi.yaml` | `/skill:software-selection`; current-source research, no vendor-specific tools required |
 
 ## Rebuild and check
 
@@ -43,6 +44,7 @@ From this repository, explicit local installation is:
 ```sh
 pi install "$PWD/packages/pi/workspaces"
 pi install "$PWD/packages/pi/em"
+pi install "$PWD/packages/pi/software-selection"
 ```
 
 These commands are examples, not run by compilation/checking. Local packages

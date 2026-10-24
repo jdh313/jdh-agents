@@ -26,7 +26,7 @@ jdh-agents/
 │   └── codex/                # Self-contained Codex marketplace root (15 packages)
 │       ├── .agents/plugins/marketplace.json
 │       └── plugins/[name]/
-├── packages/pi/              # Committed standalone Pi output (em, workspaces)
+├── packages/pi/              # Committed standalone Pi output (em, workspaces, software-selection)
 │   └── [plugin-name]/        # Generated package.json + skills/native payloads
 ├── .betterleaks.toml         # Privacy-gate rules
 ├── .betterleaks-baseline.json  # Pre-existing findings, accepted once
@@ -148,6 +148,7 @@ scripts/pi-packages.sh check
 # Separate, explicit activation from this repository (not done by the scripts)
 pi install "$PWD/packages/pi/workspaces"
 pi install "$PWD/packages/pi/em"
+pi install "$PWD/packages/pi/software-selection"
 ```
 
 See [Pi package layout and activation](packages/pi/README.md) for prerequisites,
