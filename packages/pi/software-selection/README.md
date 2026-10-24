@@ -19,6 +19,10 @@ when their advantage and remaining uncertainty are explicit.
 
 Responses lead with a recommendation, use a small shortlist where useful, cite
 decision-driving evidence, and distinguish facts, project claims, and judgment.
+For each shortlisted option, comparisons show popularity/adoption signals
+(including GitHub stars where applicable), release or meaningful activity dates,
+a concise health assessment, and when the evidence was checked. Unavailable or
+unhelpful metrics are explained rather than silently omitted.
 Routine implementation choices get a brief explanation, not a full research report.
 
 ## Requirements and use

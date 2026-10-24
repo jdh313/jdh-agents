@@ -1,6 +1,6 @@
 {
   "name": "software-selection-pi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Evidence-based software selection for explicit research and implementation-time dependency choices. Static packaging checked; behavioral evaluation pending.",
   "keywords": [
     "pi-package",
