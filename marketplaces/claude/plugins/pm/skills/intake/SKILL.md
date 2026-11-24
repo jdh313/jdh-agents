@@ -151,31 +151,9 @@ A project holds work toward a bounded outcome with an end (`ndr:81zdt0`). The
 checklist's *Done means* is that end; a request that cannot state one is the
 third row.
 
-For a project, propose it in one block, then stop:
-
-- **Name:** a noun phrase naming the outcome.
-- **Summary:** one sentence, at most 255 characters, which is Linear's cap.
-- **Target date:** only when *Urgency* holds a real date.
-- **Description:** the template below.
-
-<project-description>
-
-<one sentence: what becomes true for the requester when this is done>
-
-## Request
-
-<the confirmed restatement>
-
-Source: <Slack thread | email | meeting>, from <requester>, <date>, linked
-when a link exists. For an own idea: Source: own idea, <date>.
-
-## <checklist item heading>
-
-<the answer. One section per checklist item, in checklist order. Mark a
-confirmed inference as inferred. For an item accepted open, write "Open:" and
-the reason.>
-
-</project-description>
+For a project, read `../../references/project-description.md`, compose the
+name, summary, target date, and description it specifies, propose them in one
+block, then stop.
 
 **The project create is this skill's only Linear write, and it waits for
 explicit sign-off on the exact block shown.** Sign-off on the project covers
