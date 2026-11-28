@@ -151,8 +151,8 @@ Pick the route from the closed checklist:
 | one ticket's worth, or ongoing work with no end (a bug, a chore, maintenance) | no project: `pm:author` |
 
 A project holds work toward a bounded outcome with an end (`ndr:81zdt0`). The
-checklist's *Done means* is that end; a request that cannot state one is the
-third row.
+checklist's *Done means* is that end, written as the description's *Done
+when*; a request that cannot state one is the third row.
 
 For a project, read `../../references/project-description.md`, compose the
 name, summary, target date, and description it specifies, propose them in one

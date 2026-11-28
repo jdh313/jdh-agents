@@ -1,9 +1,8 @@
 # Intake checklist
 
 What an incoming request must settle before it becomes a Linear project.
-`pm:intake` scores every item below. Each item's heading is also its section
-heading in the project description (`project-description.md`), so a reader
-finds each answer where the checklist put it.
+`pm:intake` scores every item below. Each item's answer has a home in the
+project description; `project-description.md` maps item to section.
 
 ## Scores
 
