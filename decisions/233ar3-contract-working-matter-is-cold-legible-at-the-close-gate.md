@@ -1,7 +1,7 @@
 ---
 id: "233ar3"
 title: Contract working-matter is cold-legible at the close gate
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -12,7 +12,8 @@ labels:
 binds:
   - plugins/spec-flow/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/model-review-2026-07-10-contract-v2.md
 informed_by: []

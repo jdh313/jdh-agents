@@ -30,7 +30,7 @@ A ticket's title is one plain sentence with no prefix. On a defect it states wha
 
 - Binds: titles composed by `pm:author`, `pm:breakdown`, `pm:chart` and `pm:lead`, and the title-prefix finding in the `pm:groom` Ticket drift bucket.
 - Does not bind: project names, which stay noun phrases in title case per `project-description.md`.
-- Does not bind: the user-level `linear` skill and `spec-flow:capture`, which still describe noun-phrase titles and are outside this repo's `pm` plugin.
+- Does not bind: the user-level `linear` skill, which still describes noun-phrase titles and is outside this repo's `pm` plugin. (`spec-flow:capture` was also excluded until spec-flow was retired on 2026-11-29, ndr:1djvnp.)
 
 ## Commitments
 

@@ -1,7 +1,7 @@
 ---
 id: "7br5yf"
 title: A contract reviewer may pull working-matter into the review gate on demand
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -12,7 +12,8 @@ labels:
 binds:
   - plugins/spec-flow/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/2026-07-10-spec-flow-v2.1-rollout.md
 informed_by:

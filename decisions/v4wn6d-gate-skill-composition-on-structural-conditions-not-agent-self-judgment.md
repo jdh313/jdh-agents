@@ -10,7 +10,6 @@ labels:
   - architecture
   - process
 binds:
-  - plugins/spec-flow/skills/**
   - plugins/craft/skills/**
 supersedes: []
 superseded_by: []
@@ -42,7 +41,7 @@ A cross-skill composition hook triggers on a condition observable from the repo 
 
 ## Context
 
-- `spec-flow:draft` hooked `craft:grill-with-docs` on the condition "if contested or fuzzy vocabulary surfaces during the conversation".
+- `spec-flow:draft` (retired 2026-11-29, ndr:1djvnp) hooked `craft:grill-with-docs` on the condition "if contested or fuzzy vocabulary surfaces during the conversation".
 - The drafting agent authors the contract's domain nouns itself, so that hook asked it to detect drift in terminology it had just chosen.
 - Vocabulary written into a contract propagates: *Done when* bullets, *Out of scope* fences, and Decision-log rows are all phrased in domain nouns, and `close` migrates them into ndr atoms.
 - The `craft:interrogate-model` hook in the same skill already stated its trigger as a structural property of the change — a new axis, role, or principal type.

@@ -27,10 +27,11 @@ informed_by:
 > file copy that a cross-plugin reference could fail to survive. Retracted rather
 > than superseded because nothing replaces it: the question stopped being asked.
 >
-> The inline restatements in `plugins/spec-flow/skills/draft/` are still present
-> and still correct as prose. They are simply no longer required — collapsing
-> them back into a reference to `craft` would now resolve fine, since both
-> plugins ship together.
+> The inline restatements in `plugins/spec-flow/skills/draft/` stayed in place
+> and correct as prose until spec-flow itself was retired on 2026-11-29
+> (ndr:1djvnp). They were no longer required — collapsing
+> them back into a reference to `craft` would have resolved fine, since both
+> plugins shipped together.
 
 ## Decision
 

@@ -1,7 +1,7 @@
 ---
 id: "1nfp9c"
 title: A contract Approach/wiring rewrite is a free working-matter edit, not an amend
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -12,7 +12,8 @@ labels:
 binds:
   - plugins/spec-flow/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/2026-07-10-spec-flow-v2.1-rollout.md
 informed_by:

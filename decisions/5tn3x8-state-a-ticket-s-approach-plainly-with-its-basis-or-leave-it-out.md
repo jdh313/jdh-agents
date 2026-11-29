@@ -29,7 +29,7 @@ A ticket's `## Approach` section is absent by default. It is written only when t
 ## Scope
 
 - Binds: the `## Approach` slot in `plugins/pm/references/issue-body.md` and the approach-without-a-basis finding in the `pm:groom` Ticket drift bucket.
-- Does not bind: a spec-flow contract's own approach section.
+- Does not bind: a spec-flow contract's own approach section. (spec-flow was retired on 2026-11-29, ndr:1djvnp, so no such contracts are written now.)
 
 ## Commitments
 

@@ -53,6 +53,6 @@ A fixed lifecycle charges every change for the ceremony the largest change needs
 
 ## Alternatives
 
-- **Keep a spec-flow-style contract as one optional shape** — rejected: the user wanted no dependency on spec-flow, which is headed for retirement.
+- **Keep a spec-flow-style contract as one optional shape** — rejected: the user wanted no dependency on spec-flow, which was later retired on 2026-11-29 (ndr:1djvnp).
 - **Require `em:start` before `em:lead`** — rejected: forces a scoping pass on tickets that are already shaped.
 - **Let the agent judge readiness** — rejected: an agent auditing its own impression is the failure `ndr:v4wn6d` rules out.
