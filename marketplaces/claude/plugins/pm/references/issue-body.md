@@ -32,7 +32,7 @@ when it has something to say.
 | aim | every ticket | one line: the end state someone could observe |
 | `## As found` | optional; expected on a defect | the system before this work, with one dated instance |
 | `## Acceptance criteria` | expected at status >= Todo | one observable criterion per top-level bullet |
-| `## Constraints` | only when one exists | what must stay true or untouched, and why |
+| `## Constraints` | only when one exists | what bounds the work or must stay unchanged, and why |
 | `## Approach` | only when it has a basis | a checked direction, or a stated preference |
 | `## Open questions` | Backlog only | what the author has not resolved yet |
 
@@ -142,12 +142,22 @@ whose scope is not yet settled, and that is the finding, not a lint failure.
 
 ### `## Constraints`
 
-What the work must leave unchanged or keep true. One bullet per constraint,
-each with its reason.
+What limits how the work can be done. One bullet per constraint. It is the
+same section a project description has (`project-description.md`), at the
+grain of one ticket, and it holds two kinds of bullet:
+
+- **Something the work must leave unchanged or keep true**, with the reason.
+- **A fact that bounds the work**, with its consequence: a system limit, a
+  required access, a deadline and what happens on it.
 
 ```
 - Leave the rework replacement path unchanged: it already resumes without rebasing.
+- The upstream API issues no refresh tokens on the current plan, so a session cannot outlive its access token.
 ```
+
+A decision already made is cited by its `ndr:` reference, never restated. A
+constraint the whole project carries stays in the project description; the
+ticket repeats it only when this ticket is where it bites.
 
 Write only the constraint an implementer would otherwise get wrong. Nothing
 obvious, nothing the repo's own instruction files already say, and nothing an
