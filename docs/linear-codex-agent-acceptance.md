@@ -25,7 +25,7 @@ bump, with no role migration. No branch push or release is authorized.
 acceptance documents, Linear's package/role/skills/references, and Debate's
 declaration/settings/dispatch flow were read before edits. A bounded read-only
 audit found one Linear role and four PM callers: author, breakdown, chart,
-lead. Spec-flow currently writes directly; its stale mention in the role's
+lead. Spec-flow (retired 2026-11-29) wrote directly; its stale mention in the role's
 description was removed, without migrating its workflows.
 
 The role requires a connected Linear integration and resolves existing teams,
@@ -213,8 +213,7 @@ the record cannot embed its own content-addressed commit ID.
 The remaining environmental blocker is ordinary sandbox project setup (EPERM).
 Approved control proves installation and dispatch, not normal-sandbox setup.
 Untested surfaces: desktop/skill-picker discovery, other platforms, mechanical
-Codex tool-policy enforcement, end-to-end PM planning/approval flows, spec-flow's
-direct writes, live mutations, arbitrary comment/block/related-to/update/
+Codex tool-policy enforcement, end-to-end PM planning/approval flows, live mutations, arbitrary comment/block/related-to/update/
 transition intent paths, and same-agent continuation. The one required handoff
 comment is mock-tested. Linear's single-operation workflow does not require
 Debate's multi-round follow-up. Craft and Librarian migrations have not started.

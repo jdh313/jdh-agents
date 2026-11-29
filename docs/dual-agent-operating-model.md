@@ -1,19 +1,21 @@
 # Dual-agent operating model
 
 > Note (2026-11-16): linear plugin retired 2026-11-16; linear-ops moved to pm, Claude-only. The text below is left as written.
+>
+> Note (2026-11-29): spec-flow plugin retired 2026-11-29. Current-state counts, enrollment lists and install lines below were updated; historical acceptance records are left as written, in the past tense.
 
 ## Status
 
 Enrollment and runtime acceptance are different things, and this document
 tracks both. The authoritative enrollment is the `codex` publication in
 `MARKETPLACE.yaml`: it runs `mode: all-compatible`, so every package that
-declares a `targets.codex` block is compiled and published. That is sixteen
-packages today, against nineteen for Claude. Seven of those sixteen — `commit`,
-`craft`, `librarian`, `linear`, `spec-flow`, `teach`, and `workspaces` — have passed
+declares a `targets.codex` block is compiled and published. That is fourteen
+packages today, against seventeen for Claude. Five of those fourteen — `commit`,
+`craft`, `librarian`, `teach`, and `workspaces` — have passed
 fresh-task smoke tests (ndr:v0a3bm); the rest are compiled and enrolled with
 runtime acceptance still outstanding. Claude Code remains the default
-surface for every plugin, and the only surface for the two Claude-only
-packages (`em`, `teardown`).
+surface for every plugin, and the only surface for the three Claude-only
+packages (`em`, `pr-watch`, `teardown`).
 The repository publishes both runtimes from one source: `marketplaces/claude/`
 is what a Claude install resolves (remotely, via the root manifest) and
 `marketplaces/codex/` is what a Codex install resolves from a local clone.
@@ -103,7 +105,6 @@ codex plugin marketplace add /path/to/jdh-agents/marketplaces/codex
 codex plugin add commit@jdh-agents
 codex plugin add craft@jdh-agents
 codex plugin add linear@jdh-agents
-codex plugin add spec-flow@jdh-agents
 ```
 
 Open a new task after installation or update so Codex reloads plugin skills.
@@ -154,7 +155,7 @@ the other four:
 - `linear`: `linear:doctor` used the connected Codex Linear operations and
   resolved the workspace team dynamically; workspace differences remained
   warnings.
-- `spec-flow`: routed an existing file-hosted contract without mutation.
+- `spec-flow` (retired 2026-11-29): routed an existing file-hosted contract without mutation.
 
 Those four were recorded without a version or date pin. They are kept as the
 historical record of what was observed, and are not re-dated here; treat them
@@ -284,6 +285,6 @@ Expand Codex support plugin by plugin, and keep the two halves of that
 expansion distinct. A package enters the Codex publication when it declares
 `targets.codex`, its manifest validates, and its platform-specific primitives
 have native mappings or declared losses. It reaches runtime acceptance only
-after a fresh-task smoke test passes. Nine of the sixteen enrolled packages are
+after a fresh-task smoke test passes. Nine of the fourteen enrolled packages are
 at the first stage and not the second (`ndr:v0a3bm`); publication membership
 should not be read as the second.

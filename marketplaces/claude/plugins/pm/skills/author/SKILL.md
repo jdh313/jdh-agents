@@ -8,7 +8,7 @@ description: >-
   raw. Runs a short shaping interview for the obligated slots, composes the body
   per `references/issue-body.md`, and hands the publish to this plugin's
   `linear-ops` agent. One ticket only — use `pm:breakdown` to slice a goal into
-  many, or `spec-flow:capture` to file a raw thought with no questions asked.
+  many, or `pm:intake` for a request not yet shaped enough to ticket.
 argument-hint: >-
   [the thought — a sentence, a paragraph, or nothing to draw from the
   conversation]
@@ -32,15 +32,16 @@ between two neighbours that already existed:
 
 | Skill | Tickets | Questions asked |
 |---|---|---|
-| `spec-flow:capture` | one | none — captures raw, on purpose |
+| `pm:intake` | one project or one ticket | a gap check, then the open questions |
 | **`pm:author`** | **one** | **a short shaping pass** |
 | `pm:breakdown` | many | slicing, dependency order |
 
-The value is entirely in the questions. A captured ticket preserves a thought
-before it evaporates; an authored ticket is one a third party can pick up
-without asking you what you meant. If you do not want to answer questions right
-now, you want `spec-flow:capture` — say so and route there rather than
-answering reflexively.
+The value is entirely in the questions. An authored ticket is one a third
+party can pick up without asking you what you meant. If the thought is not
+shaped enough to answer even a short interview (the problem is unclear, or it
+may be a whole project), you want `pm:intake`: it scores the gaps first and
+routes back here when one ticket is the right size. Say so and route there
+rather than answering reflexively.
 
 ## Scope
 
@@ -106,7 +107,7 @@ Skip silently when either condition fails. Do not ground a `Chore`.
 
 **Ask only what the input has not already answered, one question at a time, and
 never more than three.** An interview longer than the ticket is a worse tool
-than the raw capture it replaced.
+than filing the ticket by hand.
 
 Ask in this order, stopping as soon as the body holds together:
 
@@ -193,5 +194,6 @@ all be checked on the same day is usually several tickets.
   ticket belongs to, when the call is not obvious.
 - **`ndr:ground`** — invoked on the structural trigger in step 2.
 - **`pm:breakdown`** — the escalation when one ticket turns out to be several.
-- **`spec-flow:capture`** — the de-escalation when the user does not want an
-  interview right now.
+- **`pm:intake`** — the escalation when the thought is not shaped enough to
+  interview about; it scores the gaps and routes back here for a one-ticket
+  outcome.

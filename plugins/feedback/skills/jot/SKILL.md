@@ -45,7 +45,7 @@ load-bearing, since `triage` reads them instead of a body.
 
   ```
   Usage: /feedback:jot [source:surface] <note>
-    e.g. /feedback:jot spec-flow:capture asks too many questions
+    e.g. /feedback:jot pm:author asks too many questions
   ```
 
 - **Ask no questions.** Infer everything. If the surface can't be determined,
@@ -71,7 +71,7 @@ load-bearing, since `triage` reads them instead of a body.
    with `mkdir -p` if it is missing.
 
 2. **Resolve the surface.** In priority order:
-   - The argument starts with a `source:surface` id (`spec-flow:capture`,
+   - The argument starts with a `source:surface` id (`pm:author`,
      `ndr:@ndr-reader`, `user:rule/output-shape`) or names a surface plainly
      ("the groom skill", "my output-shape rule", "the permissions allowlist").
    - The note plainly refers to a surface exercised earlier in this session.
@@ -116,7 +116,7 @@ load-bearing, since `triage` reads them instead of a body.
    empty.
 
 7. **Reply** with one line: the tag and the path written, e.g.
-   ``Jotted `[spec-flow:capture]` minor/friction → <path>``. Then stop.
+   ``Jotted `[pm:author]` minor/friction → <path>``. Then stop.
 
 ## References
 

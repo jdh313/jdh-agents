@@ -2,7 +2,7 @@
   "schema": "agentforge.codex-agent-bundle/v2",
   "package": {
     "id": "craft",
-    "version": "0.17.2"
+    "version": "0.17.3"
   },
   "agents": [
     {
@@ -43,7 +43,7 @@
       "id": "house-style-reviewer",
       "name": "craft:house-style-reviewer",
       "definition": "agents/craft/house-style-reviewer.toml",
-      "sha256": "b4869124ace530161749ad456f5d291d3d92bc4e6fce9fe683e2d3148152a1b1",
+      "sha256": "ef8dca91f9502185b326e407a4c233e73da7a9d826e6b90067f2f5f70835728f",
       "execution": {
         "model": {
           "source": "inherited"

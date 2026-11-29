@@ -146,7 +146,7 @@ type: agent-feedback
 owner: ai
 status: open
 source: <plugin name, user, project, or unknown>
-surface: <surface id, e.g. spec-flow:capture>
+surface: <surface id, e.g. pm:author>
 kind: <skill|delegate|hook|rule|config>
 repo: <repo, or unknown>
 version: "<version, or unknown>"

@@ -318,7 +318,7 @@ def build_skill_alias(names: set[str]) -> dict[str, str]:
 
     Two recording quirks produce aliases for the same skill: a bare skill name
     with no plugin prefix (``linear-workflow`` for ``linear:linear-workflow``)
-    and a dash-joined form (``spec-flow-implement`` for ``spec-flow:implement``).
+    and a dash-joined form (``pm-author`` for ``pm:author``).
     A canonical name is any that already contains ``:``. An alias is merged only
     when it maps to exactly one canonical — ambiguous collisions are left alone.
     """

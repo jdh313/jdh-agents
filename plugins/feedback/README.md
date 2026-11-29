@@ -45,7 +45,7 @@ version was tested.
 
 ### `jot` — `/feedback:jot` (either side)
 
-Quick capture for one surface. `/feedback:jot spec-flow:capture asks too many
+Quick capture for one surface. `/feedback:jot pm:author asks too many
 questions` writes a *jot*: a short note shaped by the Obsidian vault's
 conventions, not a report block. Frontmatter carries every triage field
 (`type: agent-feedback`, `owner: ai`, `status`, `surface`, `kind`, `repo`,

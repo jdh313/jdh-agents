@@ -6,7 +6,7 @@ description: >-
   stories first, then deriving the shape from the stories. One fork at a time,
   human adjudicates every fork. Distinct from interrogate-model (critiques an
   existing model for what it can't express), first-principles (elicits needs for
-  a purchase/problem), and spec-flow:draft (contracts a code change for
+  a purchase/problem), and pm:breakdown / pm:author (ticket a code change for
   implementation).
 ---
 
@@ -33,13 +33,13 @@ This is a **collaborative facilitation**, not an autonomous pass. Every fork is 
 - (Re)designing the shape of an artifact: a schema, template, frontmatter contract, note type, data model, config format, directory layout, or API surface.
 - A template "feels off" but it isn't clear *why* — modeling the actors reveals which fields serve no one and which needs have no field.
 - An iterative, exploratory design where the right structure isn't known up front and will emerge from how the thing is actually used.
-- Before writing a `spec-flow` contract for a change whose *shape* is still open — design the shape here, then hand the settled shape to `spec-flow:draft`.
+- Before ticketing a change whose *shape* is still open — design the shape here, then hand the settled shape to `pm:breakdown` (many slices) or `pm:author` (one ticket).
 
 **Do NOT use** for:
 
 - **Critiquing an existing model** for what it can't represent → `interrogate-model` (the audit counterpart — run it *after* this skill to stress-test the derived shape).
 - **Eliciting needs for a purchase or recurring-problem** ("what should I use for X", "what do I actually want from a Y") → `first-principles`. That skill produces a needs map; this one produces an artifact shape. first-principles is upstream — its needs can seed the actors here.
-- **Contracting a code change for implementation** → `spec-flow:draft`. That drives *building*; this designs *the shape* that gets built.
+- **Ticketing a code change for implementation** → `pm:breakdown` (many slices) or `pm:author` (one ticket). That drives *building*; this designs *the shape* that gets built.
 - **Clarifying your own stance or feelings** → `compass:reflect` / `compass:mull`.
 
 ## Inputs
@@ -123,7 +123,7 @@ Restate the ledger when re-entering after a break or when the user asks where th
 1. Write the designed artifact where it belongs — the template, the schema file, the example note — using the project's own conventions and tools (for the vault, the `librarian` skills / `obsidian-cli`; for code, the repo's patterns). Materialize it for review rather than only describing it.
 2. Hand off the parts this skill doesn't own:
    - **Representability stress-test** → `interrogate-model`.
-   - **Build the change** → `spec-flow:draft`.
+   - **Build the change** → `pm:breakdown` (many slices) or `pm:author` (one ticket).
    - **Record the load-bearing calls** as durable decisions → `/capture-decision`.
 
 **Exit:** the artifact exists, and follow-ups are routed.
@@ -155,7 +155,7 @@ Restate the ledger when re-entering after a break or when the user asks where th
 - `interrogate-model` — the **audit** counterpart: critiques an existing model for the scenarios it can't express (axes, conflations, latent axes). Run it *after* this skill to stress-test the derived shape. The conflation tell in Phase 6 is exactly its bread and butter.
 - `improve-codebase-architecture` — structural review (depth, coupling) of code; a different counterpart for code artifacts.
 - `prototype` — when the open question is "does this *behave* right?" rather than "what *shape* should it have?", build a throwaway to find out, then bring the answer back here.
-- `spec-flow:draft` (spec-flow) — the build handoff once the shape is settled.
+- `pm:breakdown` / `pm:author` (pm) — the build handoff once the shape is settled.
 - `/capture-decision`, `/ground` (ndr) — record the load-bearing calls; ground the design in governing heads.
 - `first-principles` — upstream needs-elicitation; its needs map can seed the actors and stories here.
 - [`EXAMPLE.md`](EXAMPLE.md) — the validated worked run (software-catalog redesign) the method was distilled from.

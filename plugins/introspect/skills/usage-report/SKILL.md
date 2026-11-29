@@ -68,7 +68,7 @@ wants that and understands the output may be shared. Confirm before using `--inc
      their typical opening move?
    - **Skill fingerprint:** which skills dominate by *depth* (`attributionSkill` — actions
      performed under a skill), not just invocation count. This is the truest signal of how
-     they actually work (e.g. heavy `spec-flow:*` = contract-driven; heavy `ndr:*` =
+     they actually work (e.g. heavy `pm:*` = ticket-driven; heavy `ndr:*` =
      decision-grounded).
    - **Subagent habits:** do they delegate (which agent types) or work solo?
    - **Tooling & MCP:** Linear-driven? Figma? Context7? Web research?

@@ -33,9 +33,8 @@ Derived skills, by plugin:
 | `skillsmith` | `writing-for-agents` | `skills/productivity/writing-for-agents` | `321658273cb1` |
 | `teach` | `teach` | `skills/productivity/teach` | `321658273cb1` |
 
-Additionally, and separately from the `pm:chart` port above, the
-`Not yet specified` section of
-`plugins/spec-flow/references/contract-template.md` adapts the "fog of war"
+Additionally, and separately from the `pm:chart` port above,
+`plugins/pm/references/fog-of-war.md` adapts the "fog of war"
 model from that repository's `wayfinder` skill -- the idea only, predating
 and independent of the skill's own adoption.
 

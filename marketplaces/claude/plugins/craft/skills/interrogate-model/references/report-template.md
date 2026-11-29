@@ -47,7 +47,7 @@ For each overreach scenario, name the unwanted authority it drags in.
 
 | Finding | Resolution | Handoff |
 |---------|-----------|---------|
-| <finding> | capture waiver / decouple / lift axis / accept-and-own | `/capture-decision` · Linear · spec-flow · drift-check |
+| <finding> | capture waiver / decouple / lift axis / accept-and-own | `/capture-decision` · Linear · drift-check |
 ```
 
 ## Shape guidance
