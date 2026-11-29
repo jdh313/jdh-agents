@@ -106,11 +106,11 @@ Each ticket is a **question**, sized to one fresh agent session. Body per `refer
 ```markdown
 <the question, stated in one line>
 
-## Why now
+## As found
 
 <the map it belongs to, and what stays blocked while this stays open>
 
-## Done when
+## Acceptance criteria
 
 - <the decision or investigation this ticket resolves> is captured and linked here
 ```

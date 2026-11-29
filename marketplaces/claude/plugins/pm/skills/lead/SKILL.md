@@ -53,7 +53,7 @@ what you meant.
 
 Before writing any ticket, read:
 
-- `../../references/issue-body.md`: the five body slots.
+- `../../references/issue-body.md`: the title rule and the body slots.
 - `../../references/layer-policy.md`: which layers exist, when to split a
   ticket into subissues, and when a new parent earns its keep.
 - The user-level `linear` skill, when installed, and this plugin's
@@ -95,9 +95,11 @@ Before writing any ticket, read:
 
 - Name real files and symbols, verified to exist.
 - Inline the substance of any external reference; the link is a breadcrumb.
-- Make every `Done when` bullet checkable by a third party.
+- Make every acceptance criterion checkable by a third party.
 - State the constraint an implementer would otherwise get wrong, and why it is
-  a constraint rather than a preference.
+  a constraint rather than a preference. It goes in `## Constraints`.
+- Leave no `## Open questions` on a ticket bound for Todo: answer each one, or
+  split it off as a ticket that blocks this one.
 
 ## Splitting a merge-together change
 
