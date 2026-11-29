@@ -297,7 +297,7 @@ Pick the lightest rung that still carries a real consequence:
 1. **Predict-then-verify** against real artifacts — "what will this function return / this pose feel like / this conjugation be? Now check." Real material, zero blast radius.
 2. **Review, don't author** — have them critique a real open PR, a real config, a real recipe, against what the lesson taught. Judgment under real conditions without shipping anything.
 3. **Explain to a real person** — the protégé effect; teaching a colleague or peer is high-stakes retrieval.
-4. **Capture, don't execute** — if applying the skill surfaces real work, file a follow-up (e.g. a Linear ticket / a `/spec-flow capture`) instead of doing it now. The stake is real; the timing stays under the user's control.
+4. **Capture, don't execute** — if applying the skill surfaces real work, file a follow-up (e.g. a Linear ticket via `pm:author`) instead of doing it now. The stake is real; the timing stays under the user's control.
 5. **Do the thing** — a real edit, a real session, a real attempt — when the topic *is* the work and doing it now doesn't blow up something else.
 
 **Only escalate the rung when the topic is genuinely work-tied and the action won't derail other work.** For non-work topics (a language, an instrument, a pose), rungs 3 and 5 are usually the real-stakes path. Match the rung to the topic; don't force a work-tie where none exists.

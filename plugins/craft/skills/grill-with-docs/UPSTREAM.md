@@ -20,6 +20,6 @@ Pin advanced to `697d4ce9742d` on 2026-07-27 with no ledger change: the only ups
 
 ## Re-split, 2026-07-27
 
-The interview loop was extracted to `craft:grill` and is now dispatched rather than inlined. This reverses the original no-extract call, whose rationale — "extracting it would leave a skill that's nothing but a dispatch" — was sound while there was no `grill` to dispatch, and overstated once there was: what remains is the scoping delta plus the `domain-modeling` pairing and the composition contract with `spec-flow:draft`.
+The interview loop was extracted to `craft:grill` and is now dispatched rather than inlined. This reverses the original no-extract call, whose rationale — "extracting it would leave a skill that's nothing but a dispatch" — was sound while there was no `grill` to dispatch, and overstated once there was: what remains is the scoping delta plus the `domain-modeling` pairing (a former composition contract with the now-retired `spec-flow:draft` was dropped 2026-11-29).
 
 The deciding argument was not shape but reviewability. A path-scoped `reviewed_sha` cannot see commits to a *different* upstream path, so content inlined from another skill's source is structurally invisible to drift review — and this copy had already silently rotted to pre-`170ad48` vocabulary. Extraction is what makes the loop reviewable at all. Full intake record: `../grill/UPSTREAM.md`.

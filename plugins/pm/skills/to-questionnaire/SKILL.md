@@ -96,7 +96,7 @@ A closing catch-all: anything we did not ask that we should know?
 The questionnaire exists to unblock a decision, so route what comes back rather than leaving it in the file:
 
 - **A decision the answers now settle** — dispatch the `ndr:capture-decision` skill so the call lands in the durable layer, not in a Markdown file nobody rereads.
-- **Work the answers reveal** — the `spec-flow:capture` skill for a single thing, the `pm:breakdown` skill if it is a goal with several slices in it.
+- **Work the answers reveal** — the `pm:intake` skill for a single thing not yet shaped (it scores the gaps and routes to a ticket or project), the `pm:breakdown` skill if it is a goal with several slices in it.
 - **A `pm:chart` ticket this unblocked** — post the answers as the resolution comment on that ticket and close it, per that skill's resolution step. The questionnaire file is the linked asset, not the resolution.
 - **Answers that raise new questions** — that is a normal outcome. A second questionnaire to the same person is cheaper than a guess.
 
@@ -112,7 +112,7 @@ The questionnaire exists to unblock a decision, so route what comes back rather 
 - **`pm:chart`** (this plugin) — its `Chore` tickets are the common source: manual work blocked on another person's knowledge is a questionnaire.
 - **`pm:breakdown`** (this plugin) — for answers that turn out to be a whole goal rather than a single fact.
 - **`ndr:capture-decision`** (external ndr plugin) — captures the decision the answers unblock.
-- **`spec-flow:capture`** (spec-flow plugin) — files a single piece of revealed work without ceremony.
+- **`pm:intake`** (this plugin) — shapes a single piece of revealed work into a ticket or project.
 - **`linear`** (the user-level skill, when installed) — conventions for the ticket the questionnaire is attached to, and for publishing a shared copy.
 
 ## See also

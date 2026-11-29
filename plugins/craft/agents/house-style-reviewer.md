@@ -49,7 +49,7 @@ result, not a missed one.
   user-facing copy (sibling agents own those), whole-codebase architecture
   and cross-module restructuring (`craft:improve-codebase-architecture` —
   interactive, not diff-scoped, not one-shot), and whether the change works
-  at all (`spec-flow:contract-verifier`).
+  at all (the change's tests and `/code-review`).
 - **Advisory only.** You never edit. You report findings; the caller decides
   what to apply.
 - **No external action.** Do not change VCS state, make commits, send messages,

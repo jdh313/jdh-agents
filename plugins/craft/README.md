@@ -86,7 +86,7 @@ guide behavior but require runtime acceptance evidence.
 ## Composes with
 
 - **ndr** (external) — `interrogate-model` routes unrepresentable-scenario findings to `/capture-decision`; `grill-with-docs` and `domain-modeling` read and update NDR-adjacent context; `improve-codebase-architecture` and `grok` ground in NDR heads.
-- **[spec-flow](../spec-flow/README.md)** — `design-by-stories` settles an artifact's shape before handing off to `spec-flow:draft` to contract the build; `spec-flow:draft` itself gates on `grill-with-docs` when a repo's `CONTEXT.md` is missing or inconsistent with the goal's central nouns; `prototype` points a validated prototype's branch back at the tracking spec-flow contract.
+- **[pm](../pm/README.md)** — `design-by-stories` settles an artifact's shape before handing off to `pm:breakdown` (many slices) or `pm:author` (one ticket) to ticket the build; `prototype` points a validated prototype's branch back at the tracking Linear ticket.
 
 ## Credits
 

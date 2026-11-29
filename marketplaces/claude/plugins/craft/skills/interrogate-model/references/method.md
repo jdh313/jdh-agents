@@ -56,7 +56,7 @@ Cross-check every candidate against current heads with `ndr search '<terms>'` / 
 | Finding | Route |
 |---------|-------|
 | Silently waived departure | `/capture-decision` — record the waiver, name what it forecloses, add a revisit trigger |
-| Unrepresentable / overreach scenario | follow-up change (Linear / spec-flow) **or** `/capture-decision` to accept the limitation explicitly |
+| Unrepresentable / overreach scenario | follow-up change (Linear) **or** `/capture-decision` to accept the limitation explicitly |
 | Conflation | follow-up change to decouple, **or** captured decision if the coupling is deliberate |
 | Latent axis | follow-up change to lift it to its own axis |
 | Accidental departure (drift) | hand to `drift-check` |

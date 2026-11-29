@@ -41,17 +41,17 @@ The destination varies per effort, and naming it is the first act of charting: i
 ## Where this sits (the handoff chain)
 
 ```
-pm:chart  →  pm:breakdown  →  spec-flow / clearance
+pm:chart  →  pm:breakdown  →  em:lead
  charts       slices              implements
 ```
 
 - **`pm:chart` charts a goal you cannot yet see.** Its tickets are *questions*. It produces decisions, not deliverables. It is done when nothing is left to decide.
 - **`pm:breakdown` slices a goal you can already see.** Its tickets are *vertical slices of a build* — tracer bullets through every layer. It assumes the route is known.
-- **`spec-flow` / `clearance` implement a slice.**
+- **`em:lead` implements a slice.**
 
 The boundary test: **can you already name the work, or only the questions?** If you can list the things that must be built, you do not need a map — go straight to `pm:breakdown`. If charting surfaces no fog at all (step 3 below), say so and stop; a map with no fog is overhead.
 
-The reverse direction is also live: when the map's last ticket closes, the destination is a spec / decision / change that `pm:breakdown` can now slice, or that `spec-flow:draft` can contract directly.
+The reverse direction is also live: when the map's last ticket closes, the destination is a spec / decision / change that `pm:breakdown` can now slice, or that `pm:author` can file directly as a single ticket.
 
 ## Plan, don't do
 
@@ -141,12 +141,12 @@ The `Spike` / `Decision` split above is the `linear` skill's own boundary test �
 
 The map is *deliberately* incomplete: do not chart what you cannot yet see. Beyond the live tickets lies the **fog** — decisions and investigations you can tell are coming but cannot yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever is now specifiable into fresh tickets, one at a time, until the route is clear and no tickets remain.
 
-**The fog model itself is defined once for this marketplace, in the `spec-flow` plugin's contract template** (`references/contract-template.md`, the `Not yet specified` section) — the dim view ahead, the phrase-it-now sharpness test, and graduation as the frontier advances. Read it there; this skill applies that model to the map rather than restating it, and the two must not drift apart. `pm:breakdown` applies the same model to a contract parent, and `spec-flow:close` drains whatever never graduated.
+**The fog model itself is defined once for this marketplace, in `../../references/fog-of-war.md`** — the dim view ahead, the phrase-it-now sharpness test, and graduation as the frontier advances. Read it there; this skill applies that model to the map rather than restating it, and the two must not drift apart. `pm:breakdown` applies the same model to a parent ticket.
 
 What this skill adds is **where the fog lives at each stage, so it lives in exactly one place**:
 
 - **While a map is live**, its fog is the map's `## Not yet specified`. A ticket exists for what you can phrase now; a fog patch for what you cannot.
-- **When the map closes** and hands off, any patch still fogged **moves to the contract's `## Not yet specified`** (the breakdown parent's companion doc) and is cleared from the map. It does not live in both.
+- **When the map closes** and hands off, any patch still fogged **moves to the `## Not yet specified` of the `pm:breakdown` parent ticket** that takes over, and is cleared from the map. It does not live in both.
 - **Out of scope is scope, not sharpness.** Fog gathers only *toward* the destination; work past the destination goes in the map's `## Out of scope`, never in `## Not yet specified`, and never graduates. If a ticket that already exists turns out to sit past the destination, **close it** — a closed ticket is unambiguously off the frontier — and leave one line in `## Out of scope` with the gist, the reason, and a link to the closed ticket. It stays out of `## Decisions so far`, which records the route actually walked; a scope boundary is not a step on it. Out-of-scope work returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
 
 ## Invocation
@@ -198,8 +198,8 @@ The user may run unblocked tickets in parallel, so expect other sessions to be e
 
 The map is done when no open tickets remain and `## Not yet specified` holds nothing that still blocks the destination. On close:
 
-- Move any still-fogged patch to the successor contract's `## Not yet specified`, or rule it out of scope. Do not leave fog stranded on a closed map.
-- Hand off: `/pm:breakdown` if the destination is now a sliceable build, `/spec-flow draft` if it is a single contract-shaped change.
+- Move any still-fogged patch to the successor breakdown parent's `## Not yet specified`, or rule it out of scope. Do not leave fog stranded on a closed map.
+- Hand off: `/pm:breakdown` if the destination is now a sliceable build, `/pm:author` if it is a single ticket's worth.
 - The map ticket itself stays open until both are true, then moves to a completed state. Its `## Decisions so far` is the durable index of the route walked; the ndr atoms hold the reasoning.
 
 ## Rules
@@ -222,7 +222,7 @@ The map is done when no open tickets remain and `## Not yet specified` holds not
 - **`linear`** (the user-level skill, when installed) — owns the Spike-vs-Decision boundary test, the label set, the status flow, and the accept ritual this skill claims tickets with.
 - **`pm:to-questionnaire`** (this plugin) — turns a `Chore` ticket blocked on someone else's knowledge into a document they can fill in async.
 - **`pm:breakdown`** (this plugin) — the downstream half of the handoff chain, once the route is clear.
-- **`spec-flow:draft`** (spec-flow plugin) — the alternative handoff when the destination is a single contract-shaped change.
+- **`pm:author`** (this plugin) — the alternative handoff when the destination is a single ticket's worth of change.
 - **`Explore` agent** (built-in) — resolves in-repo research tickets in parallel.
 
 ## See also
@@ -230,5 +230,5 @@ The map is done when no open tickets remain and `## Not yet specified` holds not
 - **`references/issue-body.md`** — body slots each map ticket conforms to.
 - **`references/issue-shape.md`** — required fields each map ticket conforms to.
 - **`references/layer-policy.md`** — the earn-it criteria the map clears, and the subissue shape its tickets take.
-- **`references/contract-template.md`** in the `spec-flow` plugin — the canonical definition of the fog-of-war model this skill applies to the map.
+- **`references/fog-of-war.md`** in this plugin — the canonical definition of the fog-of-war model this skill applies to the map.
 - **`breakdown`** skill in this plugin — slices the route once wayfinding has cleared it.

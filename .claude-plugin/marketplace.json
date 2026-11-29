@@ -93,8 +93,8 @@
     },
     {
       "name": "craft",
-      "version": "0.17.2",
-      "description": "Software craftsmanship discipline skills: grill (the interview primitive — walk a design tree one question at a time, facts looked up by subagent rather than asked, no acting until shared understanding), grill-with-docs (that loop applied to vocabulary, against per-repo CONTEXT.md glossaries), diagnose, prototype, tdd, improve-codebase-architecture, grok (stateful multi-session codebase comprehension with supersession-aware understanding records), zoom-out (adapted in part from mattpocock/skills, MIT), infra-review (architecture/security review of Terraform+Atlantis PRs), quiz-me (opt-in active-recall comprehension check after a code explanation), interrogate-model (holistic representability review of a domain model — the legitimate scenarios and personas it cannot express), design-by-stories (design an artifact's shape — schema, template, data model, config — by modeling its actors and user stories first, then deriving the shape from the stories), and lucid-architecture-diagram (drive AWS cloud architecture diagrams in Lucid, including the two silent-failure modes of its API). derive-conventions (derive a repo's unwritten house style from its own code, adjudicate each inferred rule with the human, and write the approved set to CONVENTIONS.md so the review agents stop re-deriving it). wizard (author an interactive bash wizard that walks a human through the steps only they can perform — third-party dashboards, credentials, CI secrets, one-off cutovers — from a hardened template), resolve-conflicts (recover each side's intent from commits, PRs, tickets and NDR heads before resolving a merge, rebase, or jj conflict; detects git vs jj and follows that VCS's own mechanics), and wait-what (user-invoked: re-pitch a message that did not land, in Simplified Technical English using the repo's own vocabulary) — all three adapted from mattpocock/skills, MIT. screen-critique (critique a UI screen design in a fixed order — purpose against its neighbouring screens, then structure, copy, and consistency). Three read-only post-edit review agents ride along, each deriving the host repository's conventions rather than importing preferences: house-style-reviewer (a diff against the repo's own unlinted conventions, skipping whatever its linters already enforce), comment-reviewer (docstrings against the code they describe, including comments left unchanged while the code beneath them moved), and copy-reviewer (user-facing strings against the voice the product already uses). Composes with spec-flow and ndr plugins.",
+      "version": "0.17.3",
+      "description": "Software craftsmanship discipline skills: grill (the interview primitive — walk a design tree one question at a time, facts looked up by subagent rather than asked, no acting until shared understanding), grill-with-docs (that loop applied to vocabulary, against per-repo CONTEXT.md glossaries), diagnose, prototype, tdd, improve-codebase-architecture, grok (stateful multi-session codebase comprehension with supersession-aware understanding records), zoom-out (adapted in part from mattpocock/skills, MIT), infra-review (architecture/security review of Terraform+Atlantis PRs), quiz-me (opt-in active-recall comprehension check after a code explanation), interrogate-model (holistic representability review of a domain model — the legitimate scenarios and personas it cannot express), design-by-stories (design an artifact's shape — schema, template, data model, config — by modeling its actors and user stories first, then deriving the shape from the stories), and lucid-architecture-diagram (drive AWS cloud architecture diagrams in Lucid, including the two silent-failure modes of its API). derive-conventions (derive a repo's unwritten house style from its own code, adjudicate each inferred rule with the human, and write the approved set to CONVENTIONS.md so the review agents stop re-deriving it). wizard (author an interactive bash wizard that walks a human through the steps only they can perform — third-party dashboards, credentials, CI secrets, one-off cutovers — from a hardened template), resolve-conflicts (recover each side's intent from commits, PRs, tickets and NDR heads before resolving a merge, rebase, or jj conflict; detects git vs jj and follows that VCS's own mechanics), and wait-what (user-invoked: re-pitch a message that did not land, in Simplified Technical English using the repo's own vocabulary) — all three adapted from mattpocock/skills, MIT. screen-critique (critique a UI screen design in a fixed order — purpose against its neighbouring screens, then structure, copy, and consistency). Three read-only post-edit review agents ride along, each deriving the host repository's conventions rather than importing preferences: house-style-reviewer (a diff against the repo's own unlinted conventions, skipping whatever its linters already enforce), comment-reviewer (docstrings against the code they describe, including comments left unchanged while the code beneath them moved), and copy-reviewer (user-facing strings against the voice the product already uses). Composes with the pm and ndr plugins.",
       "author": {
         "name": "Jacob Hoehler"
       },
@@ -180,7 +180,7 @@
     },
     {
       "name": "feedback",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "description": "A two-sided loop for improving agent plugins from test sessions. The 'session' skill (tester side) turns the current session record into a copy-pasteable report grading the plugins exercised; the 'jot' skill files a quick note or idea about a single surface mid-session; the 'triage' skill (author side) aggregates many reports and jots into a prioritized action plan, routing each finding to a concrete fix. All three share one report-format contract.",
       "author": {
         "name": "Jacob Hoehler"
@@ -207,7 +207,7 @@
     },
     {
       "name": "introspect",
-      "version": "0.10.4",
+      "version": "0.10.5",
       "description": "Introspection tooling for Claude Code itself. usage-report: reconstruct how a person works with Claude Code in a repo (skills, slash commands, subagents, MCP tools, task-kickoff style, activity over time) from local Claude Code transcripts, via a stdlib-only read-only parser. It can be invoked from Claude Code or Codex, but does not parse Codex rollout files or claim Codex usage parity. conversation-temperature: read the local user's own authored register across all their Claude Code transcripts — terseness, heat, and warmth, led by marker rates and real quoted messages rather than composite indices. Both run locally against the user's own transcripts and make no network calls; usage-report emits names and counts only, while conversation-temperature quotes the user's own messages back to them by design.",
       "author": {
         "name": "Jacob Hoehler"
@@ -286,7 +286,7 @@
     },
     {
       "name": "pm",
-      "version": "0.20.1",
+      "version": "0.21.0",
       "description": "PM helpers for team Linear workflows. Skills for request intake (an incoming request or an idea of your own, scored for gaps, then shaped into a Linear project and routed to ticketing), a PM-mode planning session (read the real state, slice work into cold-handoff tickets, confirm every write), single-ticket authoring (a short shaping interview, body composed to the shared issue-body spec), the weekly grooming loop (per-person WIP), plan-to-tickets breakdown (assignee-aware), chart-first mapping of efforts too large to plan in one session, questionnaires that pull a blocking decision out of someone else's head, and end-of-cycle retro notes (attribution + Linear-first output). Ships the linear-ops agent and the Linear MCP gotchas reference; composes with the user-level linear skill when installed; ndr and librarian integrations are optional externals.",
       "author": {
         "name": "Jacob Hoehler"
@@ -372,29 +372,8 @@
       "source": "./marketplaces/claude/plugins/skillsmith"
     },
     {
-      "name": "spec-flow",
-      "version": "0.17.2",
-      "description": "Personal SDLC scaffolding for AI-assisted development. A lightweight, ephemeral 'contract' between user and AI drives each code change from captured idea to verified done; the durable layer (CLAUDE.md, ndr atoms, README) lives elsewhere. Lifecycle: capture -> draft -> implement -> close.",
-      "author": {
-        "name": "Jacob Hoehler"
-      },
-      "license": "Apache-2.0",
-      "keywords": [
-        "sdlc",
-        "spec-driven-development",
-        "ai-assisted-dev",
-        "contract",
-        "capture",
-        "change-scoped",
-        "ephemeral",
-        "ndr",
-        "librarian"
-      ],
-      "source": "./marketplaces/claude/plugins/spec-flow"
-    },
-    {
       "name": "teach",
-      "version": "0.11.5",
+      "version": "0.11.6",
       "description": "A stateful, multi-session teaching workspace routed into the Obsidian vault. The /teach skill grounds learning in the user's documented learning style and high-trust sources, builds a mission, resources, glossary, and learning records as vault notes under the topic's best-fit context, and writes lessons as markdown notes that transclude the wiki's prose and add a pure-CSS self-grading quiz (via a shipped snippet, no plugin or JS). Cheat sheets and reference material live as ordinary wiki pages, not HTML. Entry altitude is set by question altitude and graph density, with learning records as the only gate on mastery claims. Grounds in owned textbooks via DEVONthink when available and pins live-code citations to immutable refs. Requires an Obsidian vault (obsidian-cli); optionally surfaces owned textbooks from DEVONthink. Adapted from mattpocock/skills (MIT, © 2026 Matt Pocock).",
       "author": {
         "name": "Jacob Hoehler"

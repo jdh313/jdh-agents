@@ -16,7 +16,7 @@ Do not rely solely on this CLAUDE.md or existing plugin examples — they may be
 
 **jdh-agents** is a personal Claude Code and Codex plugin marketplace with automated validation and synchronization. It provides:
 - Authoritative AgentForge marketplace/package definitions in `MARKETPLACE.yaml` and `plugins/*/PACKAGE.yaml`
-- Committed generated native manifests for all eighteen Claude packages and the fifteen Codex-enrolled ones
+- Committed generated native manifests for all seventeen Claude packages and the fourteen Codex-enrolled ones
 - Generated-output drift detection, native schema validation, and a repo-wide privacy gate
 - GitHub Actions CI/CD for marketplace integrity
 
@@ -41,10 +41,10 @@ jdh-agents/
 │       ├── commands/             # Commands (optional)
 │       └── README.md
 ├── marketplaces/                 # COMPILER OUTPUT — committed, never hand-edited
-│   ├── claude/                   # Complete Claude marketplace root (18 packages)
+│   ├── claude/                   # Complete Claude marketplace root (17 packages)
 │   │   ├── .claude-plugin/marketplace.json
 │   │   └── plugins/[name]/       # Compiled manifest + bodies
-│   └── codex/                    # Complete Codex marketplace root (15 packages)
+│   └── codex/                    # Complete Codex marketplace root (14 packages)
 │       ├── .agents/plugins/marketplace.json
 │       └── plugins/[name]/       # Compiled manifest + bodies + agents/openai.yaml
 ├── scripts/                      # Automation utilities
@@ -260,7 +260,7 @@ Upstream's name is load-bearing in four kinds of place, and must survive:
   resolves against
 - `UPSTREAM.md` — every row describing what *upstream* does
 - `THIRD-PARTY-NOTICES.md` — the attribution row, which is a license notice
-- any credit for a borrowed idea (e.g. spec-flow's contract template)
+- any credit for a borrowed idea (e.g. the fog-of-war credit in `plugins/pm/references/fog-of-war.md`)
 
 **A bulk find-and-replace across those files is the hazard**, because they
 legitimately contain both names. A sweep rewrites the sentences describing

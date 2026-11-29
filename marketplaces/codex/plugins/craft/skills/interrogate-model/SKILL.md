@@ -128,7 +128,7 @@ Surface each phase's finding as you go (list-first, terse). The phases build on 
 ### Phase 8 — Route (only what the user confirmed)
 
 - **Silently waived departure** → `/capture-decision` to record the waiver as a decision that *names what it forecloses* — own the cost forward rather than leaving it an inline convenience. For an access-model waiver, this is also where a deliberate "we accept scoped-X is unrepresentable for now" gets captured.
-- **Unrepresentable / only-via-overreach scenario, conflation, latent axis** → a follow-up change (a Linear ticket via the `linear` skill, or a `spec-flow` contract if it is a real change) **or** an explicit decision to accept the limitation, captured via `/capture-decision` so the foreclosure is owned rather than rediscovered.
+- **Unrepresentable / only-via-overreach scenario, conflation, latent axis** → a follow-up change (a Linear ticket via the `linear` skill) **or** an explicit decision to accept the limitation, captured via `/capture-decision` so the foreclosure is owned rather than rediscovered.
 
 Never write to the ledger directly — capture is `/capture-decision`'s job. This skill produces the report and hands off.
 

@@ -7,7 +7,7 @@ Linear operations. Each issue is paired with the working shape and a one-line
 cause. **Read before calling Linear from any skill** — these failures return
 success-shaped responses with empty or wrong data instead of erroring.
 
-Universal — applies to the `linear` skill, `spec-flow:*`, the `pm` skills, or any direct Linear MCP usage.
+Universal — applies to the `linear` skill, the `pm` skills, or any direct Linear MCP usage.
 
 ---
 
@@ -134,7 +134,7 @@ Re-saving clean markdown does **not** remove them — the comment entity owns th
 
 **Practical rule:** treat text under a live inline comment as immutable. To capture a resolved decision that started as an inline comment, write the resolution into a *new* section and delete the inline comment in the UI — don't rely on editing the anchored text away.
 
-**Caught 2026-06-03** during `spec-flow:draft` on TEAM-123, replacing an Open-questions section that two resolved inline comments were anchored to.
+**Caught 2026-06-03** during `spec-flow:draft` (a since-retired skill) on TEAM-123, replacing an Open-questions section that two resolved inline comments were anchored to.
 
 ---
 

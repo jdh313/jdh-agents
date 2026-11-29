@@ -1,6 +1,8 @@
 # AgentForge compatibility
 
 > Note (2026-11-16): linear plugin retired 2026-11-16; linear-ops moved to pm, Claude-only. The text below is left as written.
+>
+> Note (2026-11-29): spec-flow plugin retired 2026-11-29. Current-state counts, enrollment lists and install lines below were updated; historical acceptance records are left as written, in the past tense.
 
 `MARKETPLACE.yaml` and each plugin's `PACKAGE.yaml` are the authoritative
 AgentForge collection definitions. Native Claude and Codex manifests remain
@@ -73,7 +75,7 @@ skill-local `agents/openai.yaml` containing
 `policy.allow_implicit_invocation: false`. Supplied sidecars remain subject to
 AgentForge's normal collision policy and cannot silently replace generated
 policy. jdh-agents owns verifying those compiler results across the real
-19-package corpus and validating the sixteen declared Codex packages; it does
+17-package corpus and validating the fourteen declared Codex packages; it does
 not duplicate the translation in repository tooling.
 
 ## Target enrollment
@@ -84,10 +86,10 @@ both publications run `mode: all-compatible`, so a package is enrolled exactly
 when it declares support for that target. Counts below are read from those
 declarations, never from generated output or prose elsewhere in the repository.
 
-- Claude enrolls all nineteen packages with `all-compatible`.
-- Codex enrolls sixteen: `coach`, `commit`, `compass`, `craft`, `debate`,
-  `feedback`, `introspect`, `librarian`, `linear`, `penpot`, `pm`,
-  `shake-tune`, `skillsmith`, `spec-flow`, `teach`, and `workspaces`.
+- Claude enrolls all seventeen packages with `all-compatible`.
+- Codex enrolls fourteen: `coach`, `commit`, `compass`, `craft`, `debate`,
+  `feedback`, `introspect`, `librarian`, `penpot`, `pm`,
+  `shake-tune`, `skillsmith`, `teach`, and `workspaces`.
 - `teardown` does not declare Codex support. The omission is a decision with
   a stated reason, not an oversight: missing acceptance evidence. See the entry
   below.
@@ -97,8 +99,8 @@ the package declared the target, compiled, and is drift-clean against the
 committed tree. It does not mean a fresh Codex runtime was exercised, that
 stripped Claude constructs have working equivalents, or that a smoke test
 passed. Fresh-runtime acceptance is tracked per package under `ndr:v0a3bm` and
-recorded in `docs/dual-agent-operating-model.md`; on the current record seven of
-the sixteen have passed one. Read the two facts separately.
+recorded in `docs/dual-agent-operating-model.md`; on the current record five of
+the fourteen have passed one. Read the two facts separately.
 
 `feedback` carries a **native mapping but not yet fresh-runtime acceptance**.
 Its Codex projection compiles, validates, and is drift-clean, and its report
@@ -163,7 +165,7 @@ to `0644`.
 
 ## Claude compatibility
 
-All nineteen packages compile for Claude and pass `claude plugin validate
+All seventeen packages compile for Claude and pass `claude plugin validate
 --strict`. The canonical marketplace omits three legacy generated metadata
 fields—`metadata.homepage`, `metadata.totalPlugins`, and
 `metadata.lastUpdated`—because current strict validation reports them as
@@ -175,7 +177,7 @@ namespace at runtime, so `skills/today` declares `name: today` and is invoked as
 
 ## Codex compatibility
 
-The sixteen-package publication compiles and passes jdh-agents's
+The fourteen-package publication compiles and passes jdh-agents's
 Codex-native validator. Compilation diagnostics are reviewed limitations, not
 parity claims:
 
@@ -350,9 +352,9 @@ parity claims:
   allowlist as a declared `agent-tools-filter` loss, but its read-only boundary
   already survives in body prose — "Read-only: never write, edit, or delete
   files" — so the agent is undirected on Codex rather than unsafe.
-- `spec-flow`: the verifier becomes a reusable role procedure. The `spec-flow`
-  dispatcher is a user-invocable skill, so its `disable-model-invocation` flag
-  is translated rather than lost. Claude argument hints and tool restrictions
+- `spec-flow` (retired 2026-11-29): the verifier became a reusable role procedure. The `spec-flow`
+  dispatcher was a user-invocable skill, so its `disable-model-invocation` flag
+  was translated rather than lost. Claude argument hints and tool restrictions
   are retained as source evidence but are not enforced by Codex.
 - `teach`: `argument-hint`, `allowed-tools`, `disallowed-tools`, and `effort`
   are stripped, none a declarable loss, for the same reasons as `compass` and
@@ -434,9 +436,9 @@ Constructs that would otherwise be lost with nothing reported must be declared
 in canonical YAML under `targets.codex.losses`, and compilation fails
 against the declaration when one is missing. Four constructs are gated today:
 an agent `tools:` filter (`coach`, `craft`, `debate`, `librarian`, `linear`,
-`shake-tune`, `skillsmith`, `spec-flow`), an `mcp__*` tool reference (`craft`,
-`librarian`, `linear`, `pm`, `spec-flow`, `teach`), a body template variable —
-`$ARGUMENTS` or `${CLAUDE_*}` (`introspect`, `librarian`, `spec-flow`) — and a
+`shake-tune`, `skillsmith`), an `mcp__*` tool reference (`craft`,
+`librarian`, `linear`, `pm`, `teach`), a body template variable —
+`$ARGUMENTS` or `${CLAUDE_*}` (`introspect`, `librarian`) — and a
 collaborator reference to an agent the target does not register (`librarian`,
 `skillsmith`). A skill's own `allowed-tools` is not among them — it is stripped
 with a warning, not a declared loss, so converting a command to a skill trades
@@ -466,7 +468,7 @@ emitted for every agent — it never names the pinned value, so it reads the sam
 whether an agent pins `opus` or inherits. Any package that tiers its agents by
 model loses that tiering on Codex with no diagnostic naming it. `shake-tune` is
 where this surfaced, but it also applies to the Markdown path in `coach`,
-`debate`, `librarian`, `skillsmith`, and `spec-flow`.
+`debate`, `librarian`, and `skillsmith`.
 
 The second is **hook-event support**, which is not in the capability table at
 all. `ConstructSurface` admits only `skill` and `prompt`, so `supportFor`
