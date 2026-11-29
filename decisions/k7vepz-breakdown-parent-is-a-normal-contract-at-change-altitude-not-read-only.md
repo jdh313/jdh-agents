@@ -1,7 +1,7 @@
 ---
 id: "k7vepz"
 title: Breakdown parent is a normal contract at change altitude, not read-only
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -13,7 +13,8 @@ binds:
   - plugins/spec-flow/**
   - plugins/pm/skills/breakdown/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/model-review-2026-07-10-contract-v2.md
 informed_by: []

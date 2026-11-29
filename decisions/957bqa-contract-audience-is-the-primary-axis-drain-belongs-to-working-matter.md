@@ -1,7 +1,7 @@
 ---
 id: "957bqa"
 title: Contract audience is the primary axis; drain belongs to working-matter
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -12,7 +12,8 @@ labels:
 binds:
   - plugins/spec-flow/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/model-review-2026-07-10-contract-v2.md
 informed_by: []

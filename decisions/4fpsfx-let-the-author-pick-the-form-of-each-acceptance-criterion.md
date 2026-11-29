@@ -30,7 +30,7 @@ A ticket's `## Acceptance criteria` holds one criterion per top-level bullet, an
 
 - Binds: the `## Acceptance criteria` slot in `plugins/pm/references/issue-body.md` and what the `pm:groom` Ticket drift bucket does and does not report.
 - Does not bind: a project description's `## Done when`, which keeps its name and its plain bullets.
-- Does not bind: a spec-flow contract's *Done when*.
+- Does not bind: a spec-flow contract's *Done when*. (spec-flow was retired on 2026-11-29, ndr:1djvnp, so no such contracts are written now.)
 
 ## Commitments
 

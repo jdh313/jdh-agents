@@ -1,7 +1,7 @@
 ---
 id: "kq7za5"
 title: Contract deferrals are a first-class row state with a mandatory drain
-status: current
+status: superseded
 decision_date: 2026-07-10
 author: Jacob Hoehler
 conviction: tentative
@@ -12,7 +12,8 @@ labels:
 binds:
   - plugins/spec-flow/**
 supersedes: []
-superseded_by: []
+superseded_by:
+  - 1djvnp
 derived_from:
   - .docs/model-review-2026-07-10-contract-v2.md
 informed_by: []
