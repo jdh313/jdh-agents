@@ -5,11 +5,10 @@ description: >-
   the user invokes `/pm:author`, says "write a ticket for this", "file this
   properly", "open a ticket", "turn this into a ticket", "make a proper ticket
   out of this", or wants a single issue authored to spec rather than captured
-  raw. Runs a short shaping interview for the two obligated body slots, composes
-  the body per `references/issue-body.md`, and hands the publish to this
-  plugin's `linear-ops` agent. One ticket only — use `pm:breakdown` to slice a
-  goal into many, or `spec-flow:capture` to file a raw thought with no questions
-  asked.
+  raw. Runs a short shaping interview for the obligated slots, composes the body
+  per `references/issue-body.md`, and hands the publish to this plugin's
+  `linear-ops` agent. One ticket only — use `pm:breakdown` to slice a goal into
+  many, or `spec-flow:capture` to file a raw thought with no questions asked.
 ---
 
 # author
@@ -53,14 +52,24 @@ predate the current spec.
 The link carries the definitions. The obligation is restated here because a
 consumer that only links to a rule does not enforce it:
 
+- **The title is one plain sentence with no prefix.** On a `Bug` it states
+  what goes wrong; otherwise it states the outcome. It never names the
+  mechanism.
 - **The aim is expected on every ticket.** First non-empty line, no heading,
-  one sentence, present tense, naming what becomes *true* — not what will be
-  done. Write it even when the title seems to cover it.
-- **`## Done when` is expected at status Todo or beyond.** Observable bullets
-  a third party can check without asking you what was meant. A Backlog ticket
+  one sentence, present tense, stating the end state someone could observe —
+  not what will be done, and not how. Write it even when the title seems to
+  cover it.
+- **`## Acceptance criteria` is expected at status Todo or beyond.** One
+  observable criterion per top-level bullet, each a plain statement, an EARS
+  sentence, or Given / When / Then nested as the spec shows. A Backlog ticket
   may omit it.
-- The other three slots — `## Why now`, `## Sketch`, `## Context` — are
-  optional, and an empty one is omitted rather than left as a bare heading.
+- **`## Open questions` is allowed only in Backlog.** A ticket bound for Todo
+  has each question answered into another slot, or split off as a blocking
+  ticket.
+- The other slots — `## As found`, `## Constraints`, `## Approach` — are
+  present only when they have something to say; an empty one is omitted rather
+  than left as a bare heading. Every `## Approach` bullet carries its basis:
+  `Checked:`, `Preference:` or `Not checked:`.
 
 ## Workflow
 
@@ -78,8 +87,8 @@ the ticket's type resolves to `Decision`.
 
 When both hold, invoke `ndr:ground` with the ticket's topic before composing.
 A decision ticket that reopens a settled question is the failure this prevents,
-and it is cheap to check. Fold any head into `## Context` as an `ndr:` reference
-and note that the fork may already be closed.
+and it is cheap to check. Cite any head inline in `## As found` as an `ndr:`
+reference, and note that the fork may already be closed.
 
 Skip silently when either condition fails. Do not ground a `Chore`.
 
@@ -93,13 +102,16 @@ Ask in this order, stopping as soon as the body holds together:
 
 1. **The aim**, when the input is phrased as an action rather than an outcome.
    *"What's true once this ships that isn't true now?"*
-2. **`## Why now`**, when there is no evidence in the input. *"What's the cost
-   of leaving it — a failure that happened, something blocked behind it, a
+2. **`## As found`**, when there is no evidence in the input. *"What happens
+   today — one time it went wrong, or something blocked behind it, with a
    date?"* If the honest answer is "nothing", that is a finding: say so, omit
    the section, and file it to Backlog.
-3. **`## Done when`**, when the intended state is Todo or beyond and no
-   observable signal is evident. *"How would someone else confirm this is
+3. **`## Acceptance criteria`**, when the intended state is Todo or beyond and
+   no observable signal is evident. *"How would someone else confirm this is
    done?"*
+
+A question the user cannot answer yet is not dropped and not guessed: it goes
+in `## Open questions`, and the ticket is filed to Backlog.
 
 Infer without asking: the type and surface labels, the title, and the state.
 Say what you inferred at the confirmation step; a wrong guess is cheaper to
@@ -151,8 +163,8 @@ it here defeats it.
 ## When the ticket is bigger than a ticket
 
 If the shaping pass reveals more than one independently-shippable outcome, stop
-and say so rather than writing a body with three unrelated `## Done when`
-bullets. Route to `pm:breakdown`, which owns vertical slicing and dependency
+and say so rather than writing a body with three unrelated acceptance
+criteria. Route to `pm:breakdown`, which owns vertical slicing and dependency
 order.
 
 The signal is in the finish condition: a ticket whose completion bullets cannot

@@ -24,9 +24,10 @@ same identity: record the key, keep the URL alongside it.
 ## Readiness fields
 
 The body follows the `pm` plugin's issue-body spec when it was authored there:
-an aim line, then optional `## Why now`, `## Sketch`, `## Done when`,
-`## Context`. Tickets written by hand may use `## Acceptance criteria` instead
-of `## Done when`; treat the two as the same slot.
+an aim line, then `## As found`, `## Acceptance criteria`, `## Constraints`
+and `## Approach`, each present only when it has content. Tickets written
+before that spec changed, or by hand, may use `## Done when` instead of
+`## Acceptance criteria`; treat the two as the same slot.
 
 ## State changes
 

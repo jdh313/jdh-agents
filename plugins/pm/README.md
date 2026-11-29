@@ -13,7 +13,7 @@ On a solo or small-team project you act as your own project manager. The PM work
 
 ## Scope
 
-- **Owns:** Grooming bucket taxonomy, retro note structure, breakdown slicing rules, the chart map shape and its charting/working loop, the discovery-questionnaire document shape, ticket-body template with done-when + optional `ndr:` refs.
+- **Owns:** Grooming bucket taxonomy, retro note structure, breakdown slicing rules, the chart map shape and its charting/working loop, the discovery-questionnaire document shape, the ticket title and body spec (acceptance criteria + optional `ndr:` refs).
 - **Does NOT own:** Linear ticket creation conventions (defers to the user-level `linear` skill, when installed), decision atoms (defers to the external `ndr` plugin), vault writes (defers to the external `librarian` setup when present).
 - **Currently scoped to:** a single Linear team, written as `TEAM` throughout.
 
@@ -21,7 +21,7 @@ On a solo or small-team project you act as your own project manager. The PM work
 
 - **`intake`** — The front door. Takes a request, either one someone else made that you paste in (a Slack thread, an email, meeting notes) or an idea of your own, restates it for confirmation, scores it against `references/intake-checklist.md`, and searches Linear and ndr for prior work. Asks you the open questions; for someone else's request, drafts the ones only they can answer as a reply you send yourself. Then proposes a Linear project and hands ticketing to `breakdown` or `chart`. Reads only what you paste and sends nothing. Confirms the project write and routes it through `linear-ops`.
 - **`lead`** — PM mode for a whole planning session. Reads the real state (project, open tickets, cited docs), measures before asserting, pushes back with evidence, and slices work into tickets good enough to hand off cold. Confirms every Linear write and routes it through `linear-ops`. Never codes, dispatches, or moves a ticket to In Progress — the `em` plugin's `em:lead` executes what it produces. Splits a merge-together change too big for one session into subissues, per `references/layer-policy.md`.
-- **`groom`** — Weekly backlog grooming sweep. Scans active cycle + backlog, optionally cross-refs ndr atoms and vault session notes, flags Planned and In Progress projects whose description has drifted from `references/project-description.md`, outputs a bucketed punch list and archives it to the cycle's recurring grooming child issue. Forward-looking.
+- **`groom`** — Weekly backlog grooming sweep. Scans active cycle + backlog, optionally cross-refs ndr atoms and vault session notes, flags tickets whose title or body has drifted from `references/issue-body.md` and Planned and In Progress projects whose description has drifted from `references/project-description.md`, outputs a bucketed punch list and archives it to the cycle's recurring grooming child issue. Forward-looking.
 - **`retro`** — End-of-cycle retro note. Pulls the just-closed cycle, classifies tickets (shipped / carried / canceled / added-mid-cycle), surfaces patterns across recent cycles, and writes a retro to a Linear document by default (shared visibility), with an optional personal vault copy. Backward-looking. Pairs with `groom` on the same weekly cadence.
 - **`breakdown`** — Decompose a goal / plan / spec into independently-grabbable Linear tickets using tracer-bullet vertical slices. Grounds against current ndr heads when the ndr plugin is present, publishes in dependency order with native Linear blocks/blocked-by relations, recommends a spec-flow contract for large slices. Parent-aware. Slices land in Backlog — cycle assignment is `groom`'s job.
 - **`chart`** — Chart an effort too large to see the end of as a map ticket plus `Decision` / `Spike` / `Chore` question tickets in Linear, then resolve them one per session until the route is clear. Names the destination first, wires native blocks/blocked-by so the frontier renders in Linear's UI, and routes each resolution to an ndr atom. Charts *questions*; `breakdown` slices *work*.
@@ -38,16 +38,16 @@ intake  →  chart  →  breakdown  →  spec-flow / clearance
 
 Planned for later versions:
 
-- `triage` — single-issue analysis with proposed state / priority / labels / done-when
+- `triage` — single-issue analysis with proposed state / priority / labels / acceptance criteria
 - `author` — single-ticket drafting (one-shot complement to `breakdown`'s multi-ticket case)
 
 ## References
 
-- **`references/issue-body.md`** — what goes *inside* a ticket body: five slots (a one-line aim, then `## Why now`, `## Sketch`, `## Done when`, `## Context`), with per-type fill guidance. Tracker-agnostic by construction — the same slots apply in Linear, Fibery, or anywhere else — and it is the single source of truth for ticket bodies across this marketplace. The user-level `linear` skill carries no template of its own.
+- **`references/issue-body.md`** — what a ticket's text says, for a reader who skims and a reader who executes it cold: a plain-sentence title, a one-line aim, then `## As found`, `## Acceptance criteria`, `## Constraints`, `## Approach` and (Backlog only) `## Open questions`, with per-type fill guidance. Tracker-agnostic by construction — the same slots apply in Linear, Fibery, or anywhere else — and it is the single source of truth for ticket bodies across this marketplace. The user-level `linear` skill carries no template of its own.
 - **`references/intake-checklist.md`** — the seven things an incoming request must settle before it becomes a project (who, problem, done means, scope, urgency, dependencies, open forks), each scored answered / inferable / missing. `intake` scores against it, and `project-description.md` maps each item to its home in the project description.
 - **`references/project-description.md`** — what a Linear project carries: name, summary, target date, and the description template, a standing brief for a cold reader (Problem, Done when, Scope, Constraints, Open questions, Links, then the original request in a collapsed block). `intake` composes it, `breakdown` slices from it, `lead` reads it first. No Linear project template duplicates it, because a `description` passed on create replaces a template's body.
 - **`references/mcp-gotchas.md`** — silent-failure modes in the Linear MCP tool surface (cycle filters, grouped labels, full-body description replace). `agents/linear-ops.md` reads it before every write.
-- **`references/issue-shape.md`** — what a well-formed ticket carries *around* the body (required fields + anti-conventions). `groom` uses it for the Missing-fields and NDR-moot buckets. Defers to `linear` for title/label/priority/status mechanics.
+- **`references/issue-shape.md`** — what a well-formed ticket carries *around* the body (required fields + anti-conventions). `groom` uses it for the Missing-fields, Ticket-drift and NDR-moot buckets. Defers to `linear` for label/priority/status mechanics.
 - **`references/layer-policy.md`** — what organizational layers the workspace uses (project / milestone / issue / cycle), when to split a ticket into one level of subissues, what layers are deliberately off by default (epic / parent ticket, initiative), and the decision criteria for promoting work between layers. Used by `groom` to flag orphan tickets, by `breakdown` to decide milestone assignment, and by `retro` to surface layer-policy adherence.
 
 ## Composes with

@@ -49,7 +49,7 @@ Synthesis half of the weekly rhythm — the chat output captures the story of th
 - **ndr atoms root:** `~/Loose Ends/Decisions/` — filter to atoms whose `project:` frontmatter matches AND whose `date:` (or equivalent) frontmatter field falls inside the cycle window. Skip without the external `ndr` plugin.
 - **Pattern-detection window:** the most recent 2–3 retros in the Retros folder. On the first retro, this section is omitted.
 - **Cycle cadence:** weekly, per your Linear workspace settings. Examples assume Thu→Wed (close Wednesday EOD).
-- **Issue shape spec:** `../../references/issue-shape.md` (plugin reference). Used when characterizing carried tickets ("missing Done when:" vs. "blocked").
+- **Issue shape spec:** `../../references/issue-shape.md` (plugin reference). Used when characterizing carried tickets ("missing acceptance criteria" vs. "blocked").
 - **Layer policy:** `../../references/layer-policy.md` (plugin reference). Used when surfacing "did we honor the layer policy this cycle?" — any orphans landed, any subissue temptations resisted, any epic that earned its keep.
 
 ## Procedure
@@ -193,5 +193,5 @@ Things flagged in chat or session notes that need an owner:
 ## See also
 
 - **`groom`** skill in this plugin — forward-looking counterpart on the same weekly cadence.
-- **`references/issue-shape.md`** — required-field spec; useful for characterizing why a ticket was carried (missing `Done when:` vs. blocked).
+- **`references/issue-shape.md`** — required-field spec; useful for characterizing why a ticket was carried (missing `## Acceptance criteria` vs. blocked).
 - **`references/layer-policy.md`** — active-layers spec; useful for surfacing layer-policy adherence in retro narrative.
