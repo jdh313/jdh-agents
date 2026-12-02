@@ -75,7 +75,7 @@ skill-local `agents/openai.yaml` containing
 `policy.allow_implicit_invocation: false`. Supplied sidecars remain subject to
 AgentForge's normal collision policy and cannot silently replace generated
 policy. jdh-agents owns verifying those compiler results across the real
-17-package corpus and validating the fourteen declared Codex packages; it does
+16-package corpus and validating the thirteen declared Codex packages; it does
 not duplicate the translation in repository tooling.
 
 ## Target enrollment
@@ -86,8 +86,8 @@ both publications run `mode: all-compatible`, so a package is enrolled exactly
 when it declares support for that target. Counts below are read from those
 declarations, never from generated output or prose elsewhere in the repository.
 
-- Claude enrolls all seventeen packages with `all-compatible`.
-- Codex enrolls fourteen: `coach`, `commit`, `compass`, `craft`, `debate`,
+- Claude enrolls all sixteen packages with `all-compatible`.
+- Codex enrolls thirteen: `coach`, `compass`, `craft`, `debate`,
   `feedback`, `introspect`, `librarian`, `penpot`, `pm`,
   `shake-tune`, `skillsmith`, `teach`, and `workspaces`.
 - `teardown` does not declare Codex support. The omission is a decision with
@@ -99,8 +99,8 @@ the package declared the target, compiled, and is drift-clean against the
 committed tree. It does not mean a fresh Codex runtime was exercised, that
 stripped Claude constructs have working equivalents, or that a smoke test
 passed. Fresh-runtime acceptance is tracked per package under `ndr:v0a3bm` and
-recorded in `docs/dual-agent-operating-model.md`; on the current record five of
-the fourteen have passed one. Read the two facts separately.
+recorded in `docs/dual-agent-operating-model.md`; on the current record four of
+the thirteen have passed one. Read the two facts separately.
 
 `feedback` carries a **native mapping but not yet fresh-runtime acceptance**.
 Its Codex projection compiles, validates, and is drift-clean, and its report
@@ -165,7 +165,7 @@ to `0644`.
 
 ## Claude compatibility
 
-All seventeen packages compile for Claude and pass `claude plugin validate
+All sixteen packages compile for Claude and pass `claude plugin validate
 --strict`. The canonical marketplace omits three legacy generated metadata
 fields—`metadata.homepage`, `metadata.totalPlugins`, and
 `metadata.lastUpdated`—because current strict validation reports them as
@@ -177,7 +177,7 @@ namespace at runtime, so `skills/today` declares `name: today` and is invoked as
 
 ## Codex compatibility
 
-The fourteen-package publication compiles and passes jdh-agents's
+The thirteen-package publication compiles and passes jdh-agents's
 Codex-native validator. Compilation diagnostics are reviewed limitations, not
 parity claims:
 
@@ -198,7 +198,7 @@ parity claims:
   enforce on Claude. Note also that all sixteen skills are ungated — none
   declares `disable-model-invocation` — making `coach` the largest single
   contributor to the Codex skills-context budget in this publication.
-- `commit`: `allowed-tools` is stripped. The PreToolUse hook is translated into
+- `commit` (retired 2026-12-02; kept as the record of its Codex mapping): `allowed-tools` was stripped. The PreToolUse hook is translated into
   Codex's handler schema and the executable guard ships with it at `0755`;
   `${CLAUDE_PLUGIN_ROOT}` becomes the native `${PLUGIN_ROOT}`. Codex skips
   plugin-bundled hooks until the user reviews and trusts the definition, so the

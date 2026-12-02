@@ -20,10 +20,10 @@ jdh-agents/
 │       ├── PACKAGE.yaml      # Canonical AgentForge package definition
 │       └── ...               # Plugin files (commands, agents, skills, etc.)
 ├── marketplaces/             # Compiler output — committed, never hand-edited
-│   ├── claude/               # Self-contained Claude marketplace root (17 packages)
+│   ├── claude/               # Self-contained Claude marketplace root (16 packages)
 │   │   ├── .claude-plugin/marketplace.json
 │   │   └── plugins/[name]/
-│   └── codex/                # Self-contained Codex marketplace root (14 packages)
+│   └── codex/                # Self-contained Codex marketplace root (13 packages)
 │       ├── .agents/plugins/marketplace.json
 │       └── plugins/[name]/
 ├── packages/pi/              # Committed standalone Pi output (em, workspaces, software-selection)
@@ -90,7 +90,7 @@ installing one and wondering why it does nothing:
 | `pr-watch` | `gh` (GitHub) and/or `fj` (Forgejo) on `PATH`, each already logged in; `git` for Forgejo head commits |
 | `introspect` | Local Claude Code transcripts under `~/.claude/projects/`; invocable from Claude Code or Codex, but does not parse Codex rollout files |
 | `shake-tune` | Klippain Shake Tune PNG output from a Klipper printer |
-| `commit`, `feedback` | Nothing beyond `git` (`commit` also supports `jj`) |
+| `feedback` | Nothing beyond `git` |
 
 Vault-backed plugins default to a vault named `Loose Ends`. That is an example,
 not a requirement — point them at your own vault by editing the paths in the
@@ -116,15 +116,14 @@ git clone https://github.com/jdh313/jdh-agents
 /plugin marketplace add /path/to/jdh-agents/marketplaces/claude
 ```
 
-Codex local marketplace. Fourteen of the seventeen packages declare
+Codex local marketplace. Thirteen of the sixteen packages declare
 `targets.codex` and are therefore enrolled -- enrollment means the package
 compiled and published for Codex, not that it was exercised on a Codex runtime.
-Five have a passing fresh-task smoke test on top of that: the two installed
+Four have a passing fresh-task smoke test on top of that: the one installed
 below plus `librarian`, `teach`, and `workspaces`.
 
 ```bash
 codex plugin marketplace add /path/to/jdh-agents/marketplaces/codex
-codex plugin add commit@jdh-agents
 codex plugin add craft@jdh-agents
 ```
 

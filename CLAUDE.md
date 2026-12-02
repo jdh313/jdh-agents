@@ -16,7 +16,7 @@ Do not rely solely on this CLAUDE.md or existing plugin examples — they may be
 
 **jdh-agents** is a personal Claude Code and Codex plugin marketplace with automated validation and synchronization. It provides:
 - Authoritative AgentForge marketplace/package definitions in `MARKETPLACE.yaml` and `plugins/*/PACKAGE.yaml`
-- Committed generated native manifests for all seventeen Claude packages and the fourteen Codex-enrolled ones
+- Committed generated native manifests for all sixteen Claude packages and the thirteen Codex-enrolled ones
 - Generated-output drift detection, native schema validation, and a repo-wide privacy gate
 - GitHub Actions CI/CD for marketplace integrity
 
@@ -41,10 +41,10 @@ jdh-agents/
 │       ├── commands/             # Commands (optional)
 │       └── README.md
 ├── marketplaces/                 # COMPILER OUTPUT — committed, never hand-edited
-│   ├── claude/                   # Complete Claude marketplace root (17 packages)
+│   ├── claude/                   # Complete Claude marketplace root (16 packages)
 │   │   ├── .claude-plugin/marketplace.json
 │   │   └── plugins/[name]/       # Compiled manifest + bodies
-│   └── codex/                    # Complete Codex marketplace root (14 packages)
+│   └── codex/                    # Complete Codex marketplace root (13 packages)
 │       ├── .agents/plugins/marketplace.json
 │       └── plugins/[name]/       # Compiled manifest + bodies + agents/openai.yaml
 ├── scripts/                      # Automation utilities
@@ -420,5 +420,5 @@ rm -rf ~/.claude/plugins/cache/jdh-agents/[plugin-name]
 `type[scope]: subject (vX.Y.Z)` — e.g. `feat[ndr]: worthiness rubric for
 capture-decision skill (v0.6.0)`. The version suffix is mandatory on
 plugin-changing commits and tracks that plugin's own `PACKAGE.yaml` version;
-there are no repo-level tags. The `commit` plugin's `commits` skill encodes
-this style.
+there are no repo-level tags. The user-level `commit` skill, deployed from
+dotfiles since the `commit` plugin was retired, encodes this style.
