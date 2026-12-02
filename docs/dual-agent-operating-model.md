@@ -9,8 +9,8 @@
 Enrollment and runtime acceptance are different things, and this document
 tracks both. The authoritative enrollment is the `codex` publication in
 `MARKETPLACE.yaml`: it runs `mode: all-compatible`, so every package that
-declares a `targets.codex` block is compiled and published. That is fourteen
-packages today, against seventeen for Claude. Five of those fourteen — `commit`,
+declares a `targets.codex` block is compiled and published. That is thirteen
+packages today, against sixteen for Claude. Four of those thirteen —
 `craft`, `librarian`, `teach`, and `workspaces` — have passed
 fresh-task smoke tests (ndr:v0a3bm); the rest are compiled and enrolled with
 runtime acceptance still outstanding. Claude Code remains the default
@@ -102,7 +102,6 @@ Codex local development marketplace:
 
 ```bash
 codex plugin marketplace add /path/to/jdh-agents/marketplaces/codex
-codex plugin add commit@jdh-agents
 codex plugin add craft@jdh-agents
 codex plugin add linear@jdh-agents
 ```
@@ -149,7 +148,7 @@ now-retired `langfuse` package (recorded below). `librarian` is recorded in
 `agentforge/docs/librarian-agent-acceptance.md` and `teach` is recorded below;
 the other four:
 
-- `commit`: detected repository conventions and reviewed a message without
+- `commit` (retired 2026-12-02): detected repository conventions and reviewed a message without
   committing.
 - `craft`: explicit `zoom-out` invocation mapped the marketplace tooling.
 - `linear`: `linear:doctor` used the connected Codex Linear operations and
@@ -174,7 +173,7 @@ Additional fresh-task Codex acceptance:
   observed Langfuse v4 OTLP lifecycle ingestion and metadata for the new Codex
   rollout parser; it does not turn hook trust into telemetry consent.
 
-- `commit` (3.2.1, 2026-09-21, codex-cli 0.155.1): a clean reinstall from
+- `commit` (3.2.1, 2026-09-21, codex-cli 0.155.1; retired 2026-12-02): a clean reinstall from
   the generated local Codex publication produced an executable `0755` guard
   and a hook command rooted at `${PLUGIN_ROOT}`. A fresh session ran with the
   reviewed hook enabled for automation. Its initial `git status --short`
@@ -190,7 +189,7 @@ Additional fresh-task Codex acceptance:
   hook in non-interactive automation; ordinary Codex sessions still require
   the user's hook trust.
 
-- `commit` (3.2.1, 2026-09-21, Claude Code 2.1.278): a fresh process loaded
+- `commit` (3.2.1, 2026-09-21, Claude Code 2.1.278; retired 2026-12-02): a fresh process loaded
   the generated Claude plugin with `--plugin-dir`. Streamed native
   `PreToolUse:Bash` events showed an allowed payload whose
   `tool_input.command` was `git status --short`, then the destructive payload
@@ -285,6 +284,6 @@ Expand Codex support plugin by plugin, and keep the two halves of that
 expansion distinct. A package enters the Codex publication when it declares
 `targets.codex`, its manifest validates, and its platform-specific primitives
 have native mappings or declared losses. It reaches runtime acceptance only
-after a fresh-task smoke test passes. Nine of the fourteen enrolled packages are
+after a fresh-task smoke test passes. Nine of the thirteen enrolled packages are
 at the first stage and not the second (`ndr:v0a3bm`); publication membership
 should not be read as the second.
