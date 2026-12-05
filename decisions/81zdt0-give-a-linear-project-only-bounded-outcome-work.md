@@ -39,8 +39,8 @@ A Linear project holds only work toward a bounded outcome with an end, and a tic
 
 - The `linear` skill, `linear-ops` and `pm:breakdown` pick a project by the three-step rule above, and never by "the one non-completed active project" or by asking once.
 - No skill or agent creates or requires a standing Parking Lot project, and none requires one project per phase.
-- `pm:groom` does not list "no project" under Missing fields. It flags only an unhomed ticket: one with neither a project nor a repo or area label, so neither a project nor the saved view that queries a repo or area label finds it.
-- `pm:groom` step 3 pulls the backlog by team, not only from one active project.
+- `pm:groom` does not treat "no project" as a defect. It acts only on an unhomed ticket: one with neither a project nor a repo or area label, so neither a project nor the saved view that queries a repo or area label finds it. (Until 2026-12-05 it listed these under a Missing fields bucket; its Re-home job now proposes a project or a label.)
+- `pm:groom` reads the backlog by team, not only from one active project.
 - One policy applies in every repo and workspace: there is no per-repo or per-workspace setting that restores the strict one-project rule.
 
 ## Revisit if

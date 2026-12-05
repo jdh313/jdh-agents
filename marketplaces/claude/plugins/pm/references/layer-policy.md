@@ -61,7 +61,7 @@ One level only. A child that is itself too big gets split into more siblings und
 
 ### What goes in a cycle
 
-The week's commit batch. Cycles are scope-agnostic — they pull from whichever milestones are active. A single cycle routinely spans 4–5 milestones; a single milestone routinely spans 3+ cycles. See `groom/SKILL.md` for the weekly pull/push mechanics.
+The week's commit batch. Cycles are scope-agnostic — they pull from whichever milestones are active. A single cycle routinely spans 4–5 milestones; a single milestone routinely spans 3+ cycles.
 
 ### When to add a parent ticket (epic) — earn-it
 
@@ -81,8 +81,8 @@ If the proposed epic fails any criterion: stay flat under the milestone, file an
 
 Keep per-person WIP visible at a glance during grooming. The target is a low-overhead proxy, not a full capacity model:
 
-- Track in-progress + todo counts per assignee (the WIP map in `pm:groom`'s output does this automatically).
-- A person carrying ≥3 in-progress tickets is likely over capacity — `pm:groom` flags pull-in candidates as "ready for anyone" vs "blocked on @person" to surface this.
+- Track in-progress + todo counts per assignee.
+- A person carrying ≥3 in-progress tickets is likely over capacity.
 - Unassigned tickets in the backlog are the shared team queue; neither person is implicitly responsible until one of them accepts (see the `linear` skill's accept ritual).
 - No formulas, no velocity math — the goal is to make imbalances visible so the team can redistribute voluntarily.
 
@@ -98,13 +98,13 @@ The orthogonal-axes mental model:
 - **Project + milestone, no cycle** = backlog (scoped, not yet pulled)
 - **Project, no milestone, no cycle** = parked in-project (known-deferred)
 - **No project + repo or area label, no milestone, in or out of cycle** = ongoing work (legal). Milestones live inside projects, so a no-project ticket has no milestone by construction and is not an orphan (`ndr:81zdt0`).
-- **Project, no milestone, in cycle** = ❌ orphan. `pm:groom` flags these as Missing-fields.
-- **No project and no repo or area label** = ❌ unhomed: neither a project nor a saved view finds it. `pm:groom` flags these as Missing-fields.
+- **Project, no milestone, in cycle** = ❌ orphan.
+- **No project and no repo or area label** = ❌ unhomed: neither a project nor a saved view finds it. `pm:groom`'s Re-home proposes a project or a label.
 
 ## Composes with
 
 - **`references/issue-shape.md`** — per-ticket structure.
-- **`pm:groom`** — Missing-fields bucket uses the legal-states table above. Orphans (project, no milestone, in cycle) and unhomed tickets get surfaced for backfill.
+- **`pm:groom`** — Re-home and New project follow the project picker above; unhomed tickets get a proposed project or label.
 - **`pm:breakdown`** — when slicing a goal into tickets, decide milestone assignment per "What goes in a milestone" above. Default to existing milestones; only propose a new one if the slice is a genuinely new capability with a "done as a unit" moment.
 - **`pm:retro`** — cycle retros surface "did we honor the layer policy?" — any orphans landed, any nesting deeper than one level, any epic that earned its keep.
 
