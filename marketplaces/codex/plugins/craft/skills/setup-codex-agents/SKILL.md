@@ -49,8 +49,8 @@ sh "$script" remove project '<project-root>'
 
 Run an action only when the user selected it. The script resolves its own
 plugin root and invokes the installed `agentforge` command. It checks the
-required subcommand first, including the matching preview before update or
-removal. If a command is missing or incompatible, stop before modifying Codex files and install a release binary from
+required subcommand first, including the matching dry-run preview before installation,
+update, or removal. If a command is missing or incompatible, stop before modifying Codex files and install a release binary from
 `https://github.com/jdh313/agentforge/releases` whose `--help` lists that
 subcommand. A version number alone is not compatibility evidence.
 
@@ -67,7 +67,7 @@ visible script in a terminal authorized to write it, then rerun `check`.
 ## Register every installed plugin at once
 
 When the user asks to set up every installed plugin at once, run
-`agentforge sync-codex-agents --scope user` (add `--dry-run` to preview). It
+`agentforge codex agents sync --scope user` (add `--dry-run` to preview). It
 installs or updates the roles of every enabled plugin that ships a Codex agent
 bundle; treat a nonzero result as a failure, as above. The per-plugin script
 above remains available.

@@ -1,18 +1,17 @@
 ---
 name: project-pulse
 description: >-
-  Use this agent when the user asks "what projects have I neglected?",
-  "stale projects", "project health check", "audit my projects",
-  "which projects need attention", or "what's been dormant". Scans
-  Linear projects and Obsidian project/hobby notes to classify activity
-  levels and surface neglected work.
+  Use this agent when the user asks "what projects have I neglected?", "stale
+  projects", "project health check", "audit my projects", "which projects need
+  attention", or "what's been dormant". Scans Linear projects and Obsidian
+  project/hobby notes to classify activity levels and surface neglected work.
 model: inherit
 effort: high
-color: cyan
 tools:
   - mcp__linear-server__list_projects
   - mcp__linear-server__list_issues
   - Bash(obsidian-cli *)
+color: cyan
 ---
 
 <example>

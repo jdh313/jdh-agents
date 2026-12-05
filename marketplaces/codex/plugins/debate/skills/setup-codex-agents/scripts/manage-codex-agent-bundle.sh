@@ -11,16 +11,7 @@ scope=${2:-}
 project_root=${3:-}
 
 case "$operation" in
-  install) subcommand=install-codex-agent ;;
-  check) subcommand=check-codex-agent ;;
-  update)
-    preview_subcommand=preview-codex-agent-update
-    subcommand=update-codex-agent
-    ;;
-  remove)
-    preview_subcommand=preview-codex-agent-remove
-    subcommand=remove-codex-agent
-    ;;
+  install|check|update|remove) ;;
   *) usage ;;
 esac
 
@@ -36,18 +27,18 @@ esac
 
 agentforge_bin=${AGENTFORGE_BIN:-agentforge}
 incompatible() {
-  echo "AgentForge is missing or incompatible: expected \"$agentforge_bin $1 --help\" to succeed." >&2
-  echo "Install a released AgentForge binary from https://github.com/jdh313/agentforge/releases whose --help lists $1, put it on PATH, then retry." >&2
+  echo "AgentForge is missing or incompatible: expected \"$agentforge_bin $* --help\" to succeed." >&2
+  echo "Install a released AgentForge binary from https://github.com/jdh313/agentforge/releases whose --help lists $*, put it on PATH, then retry." >&2
   exit 69
 }
 if ! command -v "$agentforge_bin" >/dev/null 2>&1; then
-  incompatible "$subcommand"
+  incompatible codex agents "$operation"
 fi
-if ! "$agentforge_bin" "$subcommand" --help >/dev/null 2>&1; then
-  incompatible "$subcommand"
+if ! "$agentforge_bin" codex agents "$operation" --help >/dev/null 2>&1; then
+  incompatible codex agents "$operation"
 fi
-if [ -n "${preview_subcommand:-}" ] && ! "$agentforge_bin" "$preview_subcommand" --help >/dev/null 2>&1; then
-  incompatible "$preview_subcommand"
+if [ "$operation" != check ] && ! "$agentforge_bin" codex agents "$operation" --dry-run --help >/dev/null 2>&1; then
+  incompatible codex agents "$operation" --dry-run
 fi
 
 script_dir=$(CDPATH= cd "$(dirname "$0")" && pwd -P)
@@ -57,11 +48,11 @@ package_id="debate"
 
 if [ "$operation" = remove ]; then
   if [ "$scope" = user ]; then
-    "$agentforge_bin" "$preview_subcommand" "$package_id" --scope user
-    exec "$agentforge_bin" "$subcommand" "$package_id" --scope user
+    "$agentforge_bin" codex agents "$operation" --dry-run "$package_id" --scope user
+    exec "$agentforge_bin" codex agents "$operation" "$package_id" --scope user
   fi
-  "$agentforge_bin" "$preview_subcommand" "$package_id" --scope project --project-root "$project_root"
-  exec "$agentforge_bin" "$subcommand" "$package_id" --scope project --project-root "$project_root"
+  "$agentforge_bin" codex agents "$operation" --dry-run "$package_id" --scope project --project-root "$project_root"
+  exec "$agentforge_bin" codex agents "$operation" "$package_id" --scope project --project-root "$project_root"
 fi
 
 if [ ! -f "$bundle_root/agentforge-codex-agent-bundle.json" ]; then
@@ -70,12 +61,12 @@ if [ ! -f "$bundle_root/agentforge-codex-agent-bundle.json" ]; then
 fi
 
 if [ "$scope" = user ]; then
-  if [ "$operation" = update ]; then
-    "$agentforge_bin" "$preview_subcommand" "$bundle_root" --scope user
+  if [ "$operation" != check ]; then
+    "$agentforge_bin" codex agents "$operation" --dry-run "$bundle_root" --scope user
   fi
-  exec "$agentforge_bin" "$subcommand" "$bundle_root" --scope user
+  exec "$agentforge_bin" codex agents "$operation" "$bundle_root" --scope user
 fi
-if [ "$operation" = update ]; then
-  "$agentforge_bin" "$preview_subcommand" "$bundle_root" --scope project --project-root "$project_root"
+if [ "$operation" != check ]; then
+  "$agentforge_bin" codex agents "$operation" --dry-run "$bundle_root" --scope project --project-root "$project_root"
 fi
-exec "$agentforge_bin" "$subcommand" "$bundle_root" --scope project --project-root "$project_root"
+exec "$agentforge_bin" codex agents "$operation" "$bundle_root" --scope project --project-root "$project_root"

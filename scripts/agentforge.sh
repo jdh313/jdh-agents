@@ -14,22 +14,28 @@
 #   scripts/agentforge.sh compile MARKETPLACE.yaml --out marketplaces
 #   scripts/agentforge.sh check MARKETPLACE.yaml --out marketplaces --claude-native
 #   scripts/agentforge.sh --print-path      # resolve and verify, print, run nothing
+#   scripts/agentforge.sh package compile|check <definition> --target pi --out <dir>
+#
+# AgentForge v2 grouped its commands (`marketplace`, `package`, `artifact`,
+# `codex`). The two repo-facing verbs `compile` and `check` are mapped to
+# `marketplace compile|check` here, so every caller keeps the v1 spelling.
+# Any other first argument is passed through to the compiler unchanged.
 #
 # To bump: change AGENTFORGE_VERSION, replace the hash map from the new
 # release's own SHA256SUMS, re-run compile, and commit the regenerated tree.
 
 set -euo pipefail
 
-AGENTFORGE_VERSION="1.3.0"
+AGENTFORGE_VERSION="2.0.1"
 
 # sha256 of each published asset for AGENTFORGE_VERSION, taken from the release's
 # own SHA256SUMS. Verified against the downloaded bytes before the binary is ever
 # executed, so a compromised or truncated download fails closed.
 sha256_for() {
   case "$1" in
-    darwin-arm64) echo "f76c0a9fc33c8c91315c46575a4eb4c4926e1e38e06350728d539b82fc4b12f8" ;;
-    linux-arm64)  echo "1415f103c8a4023c388af1ce7e47c8264c2813524d8310ab2dcbbaea8852d61e" ;;
-    linux-x64)    echo "fc49fb4cf2dbd09864bed38ae60a3ef987148e034d71ef26000c40b37fac7dd9" ;;
+    darwin-arm64) echo "6bffd4de2c1c799bbdebe4a1669a7c6fa6f3615edc51d62cdfb8d7ab20c6695c" ;;
+    linux-arm64)  echo "41ed8075b143c8cba4b662116d460a3d442fb828c1347beba83c1370b6f81ba7" ;;
+    linux-x64)    echo "28c564febaa2cd5b8c1252c516e5186623930a0f460dd0808557b69ec0bc8e4c" ;;
     *)            echo "" ;;
   esac
 }
@@ -147,5 +153,9 @@ if [ "${1:-}" = "--print-path" ]; then
   echo "${RESOLVED[0]}"
   exit 0
 fi
+
+case "${1:-}" in
+  compile | check) set -- marketplace "$@" ;;
+esac
 
 exec "${RESOLVED[@]}" "$@"

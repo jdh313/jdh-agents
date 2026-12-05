@@ -147,6 +147,8 @@ with its source, which is exactly the drift `agentforge check` exists to catch.
 
 **`scripts/agentforge.sh` fetches its own pinned compiler — there is nothing to set up.** The pin lives in that script as `AGENTFORGE_VERSION` plus a per-platform `sha256_for` map taken from the release's own `SHA256SUMS`. On first use it downloads the matching release binary, verifies the hash before executing a single byte, and caches it under `.cache/agentforge/<version>/` (gitignored). The hash is re-verified on every run, so a corrupted or tampered cache is replaced rather than trusted. CI runs this same code path — there is no separate CI pin, and no worktree dance.
 
+The pinned compiler is AgentForge v2, whose CLI groups commands (`marketplace`, `package`, `artifact`, `codex`); the wrapper maps `compile`/`check` to `marketplace compile|check`, and `scripts/pi-packages.sh` drives `package compile|check` through the same binary.
+
 To bump the compiler: change `AGENTFORGE_VERSION`, replace the hash map from the new release's `SHA256SUMS`, re-run `compile`, and commit the regenerated tree.
 
 **`AGENTFORGE_PROJECT` is for working *on* AgentForge, and is never the merge gate.** It runs a source checkout as-is via `bun`, deliberately without asserting any revision — that is the point of the escape hatch. It prints a warning naming the checked-out revision every time, because a compile from unreleased source can succeed or fail for reasons that have nothing to do with your change. `AGENTFORGE_BIN` similarly names an arbitrary executable and skips verification. Neither is what CI runs. If a result surprises you, re-run with both unset.

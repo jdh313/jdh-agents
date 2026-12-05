@@ -19,10 +19,10 @@ scripts/pi-packages.sh compile
 scripts/pi-packages.sh check
 ```
 
-The script uses local AgentForge **2.1.0** at `$HOME/Projects/agentforge`.
-Set `AGENTFORGE_PROJECT` to use a different source-checkout location. This is
-local source tooling, not a verified release-binary pin; Bun is required.
-The existing Claude/Codex compiler pin and marketplace publication stay unchanged.
+The script runs the same pinned, hash-verified AgentForge release
+(`scripts/agentforge.sh`, currently v2.0.1) as the marketplace compiler; no
+source checkout or Bun is needed. `AGENTFORGE_BIN` and `AGENTFORGE_PROJECT` are
+unverified escape hatches for working on AgentForge, never the merge gate.
 
 Every `plugins/*/PACKAGE.pi.yaml` builds into its corresponding
 `packages/pi/<name>/`. Each package subdirectory is an owned snapshot replaced

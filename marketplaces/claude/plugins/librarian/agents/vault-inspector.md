@@ -1,10 +1,10 @@
 ---
 name: vault-inspector
 description: >
-  Rule-check + structured-report agent for the Obsidian vault "Loose Ends".
-  Runs diagnostic passes (structural and wiki-semantic) and returns a
-  scannable issue list to the caller. Read-only — flags issues but does
-  not fix them. Invoked by `vault-inspect`.
+  Rule-check + structured-report agent for the Obsidian vault "Loose Ends". Runs
+  diagnostic passes (structural and wiki-semantic) and returns a scannable issue
+  list to the caller. Read-only — flags issues but does not fix them. Invoked by
+  `vault-inspect`.
 model: haiku
 maxTurns: 10
 effort: low

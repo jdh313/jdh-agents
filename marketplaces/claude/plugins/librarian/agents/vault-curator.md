@@ -5,7 +5,6 @@ description: >
   cleanup sessions, finding orphaned notes, identifying duplicates, proposing
   merges/splits, and updating notes to follow conventions.
 model: sonnet
-memory: project
 maxTurns: 20
 effort: high
 tools:
@@ -13,6 +12,7 @@ tools:
   - Edit
   - Read
   - mcp__obsidian-mcp__patch_note
+memory: project
 ---
 
 # Vault Curator

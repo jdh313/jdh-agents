@@ -4,8 +4,7 @@ description: >
   Read + synthesize agent for the Obsidian vault "Loose Ends". Reads notes,
   follows links, gathers context, and returns a structured synthesis to the
   caller. Read-only — never writes to the vault. Invoked by `wiki-query`,
-  `meeting-followup`, `experiment-review`, and `event-capture` (entity
-  lookup).
+  `meeting-followup`, `experiment-review`, and `event-capture` (entity lookup).
 model: sonnet
 maxTurns: 10
 effort: medium

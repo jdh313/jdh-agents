@@ -4,11 +4,10 @@ description: >-
   Reviews a diff or a set of recent edits against the host repository's own
   unwritten conventions — naming, file placement, error-handling shape, test
   structure — inferred from CLAUDE.md/AGENTS.md, tool config, and the
-  surrounding code, never from the reviewer's preferences. Reports findings
-  with file:line anchors; never edits. Does NOT review correctness, security,
-  or performance, and never flags what a formatter or linter already enforces.
+  surrounding code, never from the reviewer's preferences. Reports findings with
+  file:line anchors; never edits. Does NOT review correctness, security, or
+  performance, and never flags what a formatter or linter already enforces.
 model: sonnet
-color: blue
 tools:
   - Read
   - Grep
@@ -19,6 +18,7 @@ tools:
   - Bash(jj diff *)
   - Bash(jj log *)
   - Bash(jj show *)
+color: blue
 ---
 
 # house-style-reviewer

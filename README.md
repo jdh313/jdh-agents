@@ -138,7 +138,7 @@ Claude/Codex marketplace compiler's owned snapshot. Dotfiles/settings reference
 those package paths; they do not need copies of the implementation.
 
 ```bash
-# Authoring: local AgentForge 2.1.0 source + Bun, not the marketplace pin
+# Authoring: the same pinned, hash-verified compiler as the marketplace
 scripts/pi-packages.sh compile
 scripts/pi-packages.sh check
 

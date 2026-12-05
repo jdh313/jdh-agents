@@ -2,18 +2,18 @@
 name: shaper-analyzer
 description: >-
   Input-shaper diagnostic agent for Klippain Shake Tune's calibration test.
-  Dispatched by the shake-tune skill to interpret inputshaper PNGs (X and Y)
-  -- reads both the PSD graph and spectrogram, recommends shaper type and
+  Dispatched by the shake-tune skill to interpret inputshaper PNGs (X and Y) --
+  reads both the PSD graph and spectrogram, recommends shaper type and
   frequency, and produces Klipper config snippets. Not intended for organic
-  invocation; PNG path(s), printer-profile context, and prior history all
-  arrive via the dispatch prompt from the orchestrating skill.
+  invocation; PNG path(s), printer-profile context, and prior history all arrive
+  via the dispatch prompt from the orchestrating skill.
 model: opus
 effort: high
-color: green
 tools:
   - Read
   - Glob
   - Grep
+color: green
 ---
 
 <example>

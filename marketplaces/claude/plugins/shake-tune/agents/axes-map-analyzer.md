@@ -9,11 +9,11 @@ description: >-
   prompt from the orchestrating skill.
 model: inherit
 effort: low
-color: cyan
 tools:
   - Read
   - Glob
   - Grep
+color: cyan
 ---
 
 <example>
