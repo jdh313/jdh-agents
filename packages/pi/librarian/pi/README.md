@@ -10,7 +10,7 @@ agent roles are NOT in this package; see "Agent roles" below.
 
 - Pi 1.1.0 and the Obsidian vault "Loose Ends" with `obsidian-cli` on PATH.
 - Delegation to the vault roles needs `@gotgenes/pi-subagents`. AgentForge
-  2.1.0 pins and documents 23.2.0; the version currently in use here is
+  2.0.1 (this repo's compiler pin) documents 23.2.0; the version currently in use here is
   26.0.1. The pin is the version AgentForge was exercised against, so treat the
   newer release as unverified: check the active `subagent` tool schemas and
   available types rather than assuming 23.2.0 behavior.
@@ -19,8 +19,8 @@ agent roles are NOT in this package; see "Agent roles" below.
 
 ## Compile and check (does not activate)
 
-From this source repository, with local AgentForge 2.1.0 (not the marketplace
-compiler pin):
+From this source repository. `scripts/pi-packages.sh` runs the same pinned,
+hash-verified compiler as the marketplace (`scripts/agentforge.sh`):
 
 ```sh
 scripts/pi-packages.sh compile
@@ -40,13 +40,13 @@ names) and installs as a leaf artifact. Each role needs its own `AGENT.md`
 source directory; with the agent file copied there, run per role:
 
 ```sh
-bun run "$HOME/Projects/agentforge/src/cli.ts" artifact install \
+scripts/agentforge.sh artifact install \
   <dir-containing-AGENT.md> --target pi --scope user
 ```
 
 This writes into `~/.pi/agent/agents/`. Installing is your action: nothing in
 this repository runs it. To preview without installing, use
-`artifact render <dir> --target pi --out <scratch-dir>`.
+`scripts/agentforge.sh artifact render <dir> --target pi --out <scratch-dir>`.
 
 Per-role Pi tools (the allowlist is enforced by Pi):
 

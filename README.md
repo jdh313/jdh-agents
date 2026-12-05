@@ -265,7 +265,7 @@ decision atom — is invisible to it.
 
 GitHub Actions runs on every push and pull request:
 - `scripts/tests/test_privacy_gate.sh`, then `scripts/privacy-scan.sh` over committed history
-- `agentforge check --claude-native` with AgentForge pinned to release `v0.4.0`
+- `agentforge check --claude-native` with AgentForge pinned to release `v2.0.1`
 - `claude plugin validate --strict` for the generated Claude publication,
   using Claude Code `2.1.216`
 

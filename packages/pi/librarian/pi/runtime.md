@@ -37,6 +37,12 @@ exposes it. This package changes no user Pi settings.
   `bash` to run `obsidian-cli`, and `bash` can write. The Claude
   `Bash(obsidian-cli *)` pattern restriction has no Pi equivalent, so the
   read-only guarantee is procedure text, not enforced.
+- **`mcp` reaches every server.** The pi-mcp-adapter `mcp` proxy is one tool
+  for every configured MCP server, so a role granted `mcp` (vault-reader
+  included) can call Obsidian write tools and any other server's tools. The
+  Claude per-tool MCP allowlist has no Pi equivalent; the restriction is
+  procedure text. An `obsidian-mcp` server must also be configured in Pi's
+  MCP settings before `mcp` reaches Obsidian at all.
 - **Command scoping dropped.** All four roles lose `Bash(obsidian-cli *)`
   scoping; `bash` is unrestricted in the child.
 - **vault-curator memory.** The Claude `memory: project` grant is stripped;
