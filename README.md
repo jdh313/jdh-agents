@@ -26,7 +26,7 @@ jdh-agents/
 │   └── codex/                # Self-contained Codex marketplace root (13 packages)
 │       ├── .agents/plugins/marketplace.json
 │       └── plugins/[name]/
-├── packages/pi/              # Committed standalone Pi output (em, workspaces, software-selection)
+├── packages/pi/              # Committed standalone Pi output (em, librarian, workspaces, software-selection)
 │   └── [plugin-name]/        # Generated package.json + skills/native payloads
 ├── .betterleaks.toml         # Privacy-gate rules
 ├── .betterleaks-baseline.json  # Pre-existing findings, accepted once
@@ -138,13 +138,14 @@ Claude/Codex marketplace compiler's owned snapshot. Dotfiles/settings reference
 those package paths; they do not need copies of the implementation.
 
 ```bash
-# Authoring: local AgentForge 2.1.0 source + Bun, not the marketplace pin
+# Authoring: the same pinned, hash-verified compiler as the marketplace
 scripts/pi-packages.sh compile
 scripts/pi-packages.sh check
 
 # Separate, explicit activation from this repository (not done by the scripts)
 pi install "$PWD/packages/pi/workspaces"
 pi install "$PWD/packages/pi/em"
+pi install "$PWD/packages/pi/librarian"
 pi install "$PWD/packages/pi/software-selection"
 ```
 
@@ -264,7 +265,7 @@ decision atom — is invisible to it.
 
 GitHub Actions runs on every push and pull request:
 - `scripts/tests/test_privacy_gate.sh`, then `scripts/privacy-scan.sh` over committed history
-- `agentforge check --claude-native` with AgentForge pinned to release `v0.4.0`
+- `agentforge check --claude-native` with AgentForge pinned to release `v2.0.1`
 - `claude plugin validate --strict` for the generated Claude publication,
   using Claude Code `2.1.216`
 

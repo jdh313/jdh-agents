@@ -61,6 +61,10 @@ jobs:
           scripts/agentforge.sh check MARKETPLACE.yaml \
             --out marketplaces --claude-native
 
+      # Standalone Pi packages under packages/pi/ use the same pinned compiler.
+      - name: Check committed standalone Pi packages
+        run: scripts/pi-packages.sh check
+
       # `check` reads files; these tests run the plugin code. `uv` is here
       # solely to resolve each test script's PEP 723 header -- the repo
       # declares no project and needs none.

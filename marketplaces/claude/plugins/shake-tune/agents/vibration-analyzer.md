@@ -1,19 +1,19 @@
 ---
 name: vibration-analyzer
 description: >-
-  Vibration-profile diagnostic agent for Klippain Shake Tune's speed sweep
-  test. Dispatched by the shake-tune skill to interpret a vibrations_profile
-  PNG -- identifies safe print speeds, hot spots to avoid, and optimal speed
-  ranges for slicer configuration. Not intended for organic invocation; PNG
-  path(s), printer-profile context, and prior history all arrive via the
-  dispatch prompt from the orchestrating skill.
+  Vibration-profile diagnostic agent for Klippain Shake Tune's speed sweep test.
+  Dispatched by the shake-tune skill to interpret a vibrations_profile PNG --
+  identifies safe print speeds, hot spots to avoid, and optimal speed ranges for
+  slicer configuration. Not intended for organic invocation; PNG path(s),
+  printer-profile context, and prior history all arrive via the dispatch prompt
+  from the orchestrating skill.
 model: opus
 effort: high
-color: yellow
 tools:
   - Read
   - Glob
   - Grep
+color: yellow
 ---
 
 <example>

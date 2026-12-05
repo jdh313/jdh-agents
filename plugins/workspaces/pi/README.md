@@ -122,13 +122,14 @@ protected. Removal does not cascade to child workspaces.
 
 ## Compile/check without activation
 
-Use local AgentForge **2.1.0**, not the unchanged pinned 1.3.0 wrapper:
+Use the pinned, hash-verified AgentForge wrapper (`scripts/agentforge.sh`, the
+same compiler as the marketplace):
 
 ```sh
 OUT="$PWD/packages/pi/workspaces"
-bun run "$HOME/Projects/agentforge/src/cli.ts" package compile \
+scripts/agentforge.sh package compile \
   plugins/workspaces/PACKAGE.pi.yaml --target pi --out "$OUT"
-bun run "$HOME/Projects/agentforge/src/cli.ts" package check \
+scripts/agentforge.sh package check \
   plugins/workspaces/PACKAGE.pi.yaml --target pi --out "$OUT"
 ```
 

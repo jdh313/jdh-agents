@@ -2,16 +2,16 @@
 name: momentum
 description: >-
   Use this agent when the user asks "what patterns do you see", "show me my
-  trends", "momentum check", "am I making progress", "what have I been
-  focusing on", "focus history", "where does my time go", "pattern analysis",
-  or "what's my trajectory". Analyzes historical coaching notes from Obsidian
-  to surface focus trends, drift patterns, and life-area trajectories --
-  making the invisible visible for ADHD time-blindness.
+  trends", "momentum check", "am I making progress", "what have I been focusing
+  on", "focus history", "where does my time go", "pattern analysis", or "what's
+  my trajectory". Analyzes historical coaching notes from Obsidian to surface
+  focus trends, drift patterns, and life-area trajectories -- making the
+  invisible visible for ADHD time-blindness.
 model: inherit
 effort: high
-color: green
 tools:
   - Bash(obsidian-cli *)
+color: green
 ---
 
 <example>

@@ -12,6 +12,9 @@ tools:
   - Edit
   - Read
   - mcp__obsidian-mcp__patch_note
+targets:
+  pi:
+    tools: [read, edit, bash, mcp]
 ---
 
 # Note Editor

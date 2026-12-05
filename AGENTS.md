@@ -26,8 +26,8 @@ and trusts the definition.
 `plugins/*/PACKAGE.pi.yaml` declares standalone Pi packages independently of the
 Claude/Codex marketplace. Source stays under `plugins/`; generated packages under
 `packages/pi/<plugin>/` are committed outputs and must never be hand-edited.
-Run `scripts/pi-packages.sh compile` and `scripts/pi-packages.sh check` using
-local AgentForge 2.1.0 (`$HOME/Projects/agentforge`, or `AGENTFORGE_PROJECT`).
+Run `scripts/pi-packages.sh compile` and `scripts/pi-packages.sh check`; they use
+the same pinned, hash-verified compiler as `scripts/agentforge.sh`.
 Each generated package directory is an owned snapshot; keep settings and
 consumer dependencies outside it. Do not put Pi output under `marketplaces/`,
 which the separate marketplace compiler replaces. Commit source and regenerated

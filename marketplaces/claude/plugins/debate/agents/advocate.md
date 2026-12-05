@@ -1,10 +1,14 @@
 ---
 name: advocate
-description: Research agent that builds evidence-based arguments for an assigned position. Dispatched by the debate skill to argue one side of a decision. Uses web search exclusively for evidence gathering — all personal context is provided in the prompt by the orchestrator.
+description: >-
+  Research agent that builds evidence-based arguments for an assigned position.
+  Dispatched by the debate skill to argue one side of a decision. Uses web
+  search exclusively for evidence gathering — all personal context is provided
+  in the prompt by the orchestrator.
 model: sonnet
-color: blue
 maxTurns: 10
-tools: WebSearch, WebFetch
+tools: 'WebSearch, WebFetch'
+color: blue
 ---
 
 # Advocate Agent

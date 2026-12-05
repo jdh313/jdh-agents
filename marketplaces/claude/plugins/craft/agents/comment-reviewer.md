@@ -9,7 +9,6 @@ description: >-
   comments from deliberate ones. Advisory only — never edits code or comments,
   and never reviews the code's correctness.
 model: sonnet
-color: yellow
 tools:
   - Read
   - Grep
@@ -22,6 +21,7 @@ tools:
   - Bash(jj log *)
   - Bash(jj show *)
   - Bash(jj file annotate *)
+color: yellow
 ---
 
 # comment-reviewer

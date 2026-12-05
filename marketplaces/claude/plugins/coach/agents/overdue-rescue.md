@@ -8,11 +8,11 @@ description: >-
   making task management patterns visible. Data engine, not coach.
 model: inherit
 effort: high
-color: orange
 tools:
   - mcp__claude_ai_Todoist__find-tasks-by-date
   - mcp__claude_ai_Todoist__find-completed-tasks
   - mcp__claude_ai_Todoist__find-activity
+color: orange
 ---
 
 <example>

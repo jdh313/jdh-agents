@@ -52,13 +52,23 @@ metadata enforces none of these boundaries. Pass them to every child.
    alone, then implementation), or read-only diagnosis before a fix.
    Give the reason in one line. Isolation is mandatory for editing work;
    missing readiness is a blocker, not permission to use parent cwd.
-5. Dispatch and collect per `../../pi/dispatch-verify.md`. Parallel lanes
+5. Settle design calls before any implementation dispatch: list choices
+   with more than one defensible answer that change what an implementer
+   writes. One the brief, ticket, comments or a current ndr head answers
+   is settled (cite it) and never a reason for a stronger worker. Settle
+   open ones inline (small) or via one design-only worker, read-only
+   except the design file (large); ask the user on a genuine fork. Write
+   each answer and source to `<TICKET>-design.md` in the session scratch
+   path, never the repo; name it in every implementation dispatch; route
+   calls binding future work to NDR capture. Size implementers by the
+   remaining work.
+6. Dispatch and collect per `../../pi/dispatch-verify.md`. Parallel lanes
    run in the background with separate provider-bound checkouts. Never
    dispatch whole-repo generators/formatters concurrently.
-6. Verify actual diff/code, rerun relevant tests yourself, match every
+7. Verify actual diff/code, rerun relevant tests yourself, match every
    criterion to evidence, and dispose of review findings. Correction of
    a completed workspace child must follow the explicit stop/manual
    recovery in that adapter, not an invented same-agent resume.
-7. Report files/revisions, criterion evidence, findings/dispositions,
+8. Report files/revisions, criterion evidence, findings/dispositions,
    captured decisions and blocked checks. **Stop before push, PR, merge,
    or any further tracker write.** Request separate same-turn approval.

@@ -38,14 +38,14 @@ roles. This is a bounded instruction adapter, not full Claude parity.
 
 ## Compile and check (does not activate)
 
-Run from this source repository with local AgentForge 2.1.0, **not** the shared
-pinned wrapper:
+Run from this source repository with the pinned, hash-verified AgentForge
+wrapper (`scripts/agentforge.sh`, the same compiler as the marketplace):
 
 ```sh
 OUT="$PWD/packages/pi/em"
-bun run "$HOME/Projects/agentforge/src/cli.ts" package compile \
+scripts/agentforge.sh package compile \
   plugins/em/PACKAGE.pi.yaml --target pi --out "$OUT"
-bun run "$HOME/Projects/agentforge/src/cli.ts" package check \
+scripts/agentforge.sh package check \
   plugins/em/PACKAGE.pi.yaml --target pi --out "$OUT"
 ```
 

@@ -9,9 +9,13 @@ AgentForge collection definitions. Native Claude and Codex manifests remain
 committed at the repository paths consumed by both runtimes, but they are now
 generated outputs rather than independently maintained metadata.
 
-The normal CI compiler is AgentForge **v1.2.0**, pinned by version and
+The normal CI compiler is AgentForge **v2.0.1**, pinned by version and
 per-platform sha256 in
 [`scripts/agentforge.sh`](../scripts/agentforge.sh).
+AgentForge v2 grouped its commands (`marketplace`, `package`, `artifact`,
+`codex`); the wrapper maps the repo-facing `compile` and `check` verbs to
+`marketplace compile|check`, and `scripts/pi-packages.sh` runs
+`package compile|check` through the same pinned binary.
 The pin is a release identity rather than a source revision so that CI and a
 local run execute the same bytes; a source build at the equivalent commit is
 not byte-identical to the published asset.

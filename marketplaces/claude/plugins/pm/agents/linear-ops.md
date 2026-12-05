@@ -1,8 +1,16 @@
 ---
 name: linear-ops
-description: Executes a decided Linear write — resolves team/project/label/state/milestone identifiers, applies the documented MCP silent-failure workarounds, calls save_issue (or save_project for a declared project create), and returns the ticket or project identity. Receives a composed body and a stated intent; never authors body prose and never chooses a ticket's labels or scope on its own judgment. Dispatched by `pm:author`, `pm:breakdown`, `pm:chart`, `pm:intake`, and `pm:lead`, so the identifier lookups and their empty-response failure modes stay out of the caller's context. Writes to Linear; touches nothing else.
+description: >-
+  Executes a decided Linear write — resolves team/project/label/state/milestone
+  identifiers, applies the documented MCP silent-failure workarounds, calls
+  save_issue (or save_project for a declared project create), and returns the
+  ticket or project identity. Receives a composed body and a stated intent;
+  never authors body prose and never chooses a ticket's labels or scope on its
+  own judgment. Dispatched by `pm:author`, `pm:breakdown`, `pm:chart`,
+  `pm:intake`, and `pm:lead`, so the identifier lookups and their empty-response
+  failure modes stay out of the caller's context. Writes to Linear; touches
+  nothing else.
 model: haiku
-color: blue
 tools:
   - mcp__linear-server__save_issue
   - mcp__linear-server__save_project
@@ -18,6 +26,7 @@ tools:
   - mcp__linear-server__list_cycles
   - mcp__linear-server__list_comments
   - Read
+color: blue
 ---
 
 # linear-ops

@@ -20,7 +20,7 @@ bundle_root="$plugin_root/.agentforge/codex-agent-bundle"
 
 # Sets $status to current, missing, or the first token of a refusing result.
 check_scope() {
-  if out=$("$agentforge_bin" check-codex-agent "$bundle_root" "$@" 2>/dev/null); then
+  if out=$("$agentforge_bin" codex agents check "$bundle_root" "$@" 2>/dev/null); then
     status=current
   else
     status=$(printf '%s\n' "$out" | head -n 1 | cut -d: -f1)
@@ -33,9 +33,9 @@ advise() {
   shift
   extra=$*
   if [ "$status" = missing ]; then
-    fix="run agentforge sync-codex-agents --scope $scope"
+    fix="run agentforge codex agents sync --scope $scope"
   else
-    fix="run agentforge check-codex-agent $bundle_root --scope $scope${extra:+ $extra} to review"
+    fix="run agentforge codex agents check $bundle_root --scope $scope${extra:+ $extra} to review"
   fi
   warn "$package_id: agent roles are not current at $scope scope; $fix"
 }

@@ -3,16 +3,15 @@ name: surveyor
 description: >-
   Studies one foreign open-source project and writes cited architectural
   evidence to a file — what it does today, and why it is shaped that way.
-  Dispatched by the `teardown` skill, one surveyor per project (or per
-  concern within one large project), so a teardown fans out cleanly and each
-  file's findings stay independently attributable. Read-only toward the
-  studied repo: never modifies, pulls, checks out, fetches, or writes anything
-  inside it. Writes `<outdir>/<concern>.md` and replies with one line naming
-  it. Hands back evidence; the orchestrator decides what the transferable
-  lesson is. Not for comparing across projects or writing vault notes — that
-  is the orchestrator's job.
+  Dispatched by the `teardown` skill, one surveyor per project (or per concern
+  within one large project), so a teardown fans out cleanly and each file's
+  findings stay independently attributable. Read-only toward the studied repo:
+  never modifies, pulls, checks out, fetches, or writes anything inside it.
+  Writes `<outdir>/<concern>.md` and replies with one line naming it. Hands back
+  evidence; the orchestrator decides what the transferable lesson is. Not for
+  comparing across projects or writing vault notes — that is the orchestrator's
+  job.
 model: sonnet
-color: purple
 tools:
   - Read
   - Grep
@@ -39,6 +38,7 @@ disallowedTools:
   - Bash(git -C * commit *)
   - Bash(git -C * push *)
   - Bash(rm *)
+color: purple
 ---
 
 # surveyor

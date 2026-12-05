@@ -1,11 +1,14 @@
 ---
 name: devils-advocate
-description: Contrarian agent that attacks the emerging consensus in a debate. Dispatched after fact-checking to find weaknesses, blind spots, and failure scenarios in the leading position. Uses web search for evidence.
+description: >-
+  Contrarian agent that attacks the emerging consensus in a debate. Dispatched
+  after fact-checking to find weaknesses, blind spots, and failure scenarios in
+  the leading position. Uses web search for evidence.
 model: opus
-effort: high
-color: red
 maxTurns: 10
-tools: WebSearch, WebFetch
+effort: high
+tools: 'WebSearch, WebFetch'
+color: red
 ---
 
 # Devil's Advocate Agent

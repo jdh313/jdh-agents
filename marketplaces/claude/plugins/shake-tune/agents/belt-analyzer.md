@@ -1,19 +1,19 @@
 ---
 name: belt-analyzer
 description: >-
-  Belt-balance diagnostic agent for Klippain Shake Tune's belt comparison
-  test. Dispatched by the shake-tune skill to interpret a beltscomparison PNG
-  for CoreXY printers -- assesses belt balance, diagnoses tension issues, and
-  recommends mechanical fixes. Not intended for organic invocation; PNG
-  path(s), printer-profile context, and prior history all arrive via the
-  dispatch prompt from the orchestrating skill.
+  Belt-balance diagnostic agent for Klippain Shake Tune's belt comparison test.
+  Dispatched by the shake-tune skill to interpret a beltscomparison PNG for
+  CoreXY printers -- assesses belt balance, diagnoses tension issues, and
+  recommends mechanical fixes. Not intended for organic invocation; PNG path(s),
+  printer-profile context, and prior history all arrive via the dispatch prompt
+  from the orchestrating skill.
 model: opus
 effort: high
-color: blue
 tools:
   - Read
   - Glob
   - Grep
+color: blue
 ---
 
 <example>

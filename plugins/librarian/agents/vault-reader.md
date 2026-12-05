@@ -14,6 +14,9 @@ tools:
   - Read
   - mcp__obsidian-mcp__read_multiple_notes
   - mcp__obsidian-mcp__search_notes
+targets:
+  pi:
+    tools: [read, bash, mcp]
 ---
 
 # Vault Reader

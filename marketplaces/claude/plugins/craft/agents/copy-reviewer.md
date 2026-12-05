@@ -7,7 +7,6 @@ description: >-
   existing string it can cite; proposes replacement wording but never edits.
   Does NOT review code, code comments, or commit messages.
 model: sonnet
-color: magenta
 tools:
   - Read
   - Grep
@@ -18,6 +17,7 @@ tools:
   - Bash(jj diff *)
   - Bash(jj log *)
   - Bash(jj show *)
+color: magenta
 ---
 
 # copy-reviewer
