@@ -10,8 +10,7 @@ description: >-
   the cycle window, reads the last 2–3 prior retros to spot recurring patterns,
   drafts a retro, and writes it to a Linear document by default (shared
   visibility) with an optional personal vault copy. Observational and read-only
-  on Linear tickets — never mutates tickets. Pairs with `pm:groom`
-  (forward-looking) on the same weekly cadence.
+  on Linear tickets — never mutates tickets.
 argument-hint: '[cycle name or any date in the cycle window]'
 allowed-tools:
   - mcp__linear-server__list_cycles
@@ -34,7 +33,7 @@ allowed-tools:
 
 ## Overview
 
-End-of-cycle retro for a team Linear workspace (team `TEAM`, two collaborators). The backward-looking counterpart to `pm:groom`: where groom plans forward, retro records backward. Pulls the just-closed cycle, classifies tickets by outcome with assignee attribution, surfaces patterns across recent cycles, and writes a durable retro document.
+End-of-cycle retro for a team Linear workspace (team `TEAM`, two collaborators). Pulls the just-closed cycle, classifies tickets by outcome with assignee attribution, surfaces patterns across recent cycles, and writes a durable retro document.
 
 **Output priority:** Write the retro to a Linear document by default (shared visibility for both collaborators). The personal vault copy is optional — write it on request or if Linear isn't available (graceful fallback). The team Linear document is the primary artifact; the vault copy is the personal supplement.
 
@@ -192,6 +191,6 @@ Things flagged in chat or session notes that need an owner:
 
 ## See also
 
-- **`groom`** skill in this plugin — forward-looking counterpart on the same weekly cadence.
+- **`groom`** skill in this plugin — backlog cleanup sweep; it changes tickets, where retro only records.
 - **`references/issue-shape.md`** — required-field spec; useful for characterizing why a ticket was carried (missing `## Acceptance criteria` vs. blocked).
 - **`references/layer-policy.md`** — active-layers spec; useful for surfacing layer-policy adherence in retro narrative.

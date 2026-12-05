@@ -1,183 +1,215 @@
 ---
 name: groom
 description: >-
-  Weekly backlog grooming sweep for a team Linear workspace. This skill should
-  be used when the user invokes `/pm:groom`, says "groom the backlog", "weekly
-  groom", "let's groom", or signals the start of the weekly cycle grooming
-  ritual. Scans active cycle + backlog, optionally cross-refs ndr atoms and
-  recent vault session notes, and outputs a punch list grouped by action bucket
-  (pull-in, push-out, stale, missing-fields, NDR-moot, vault-unfiled, ticket
-  drift, project drift). Writes the same punch list to this cycle's recurring
-  grooming child issue as the cycle log. Proposes actions only — never applies
-  state transitions, never closes tickets, never edits the bodies of groomed
-  tickets. The user reviews and applies any changes manually via the user-level
-  `linear` skill, when installed.
-argument-hint: '[grooming log issue ID, e.g. TEAM-128]'
+  Backlog cleanup sweep for one Linear team, or for one project or one repo or
+  area label within it. This skill should be used when the user invokes
+  `/pm:groom`, says "groom the backlog", "clean up the backlog", "let's groom",
+  "prune Linear", or wants stale and duplicate tickets closed and loose tickets
+  sorted into projects, for the whole team or for "just the <project>" / "just
+  <label>". Reads every open ticket on the team (skipping Parked), judges those
+  in scope, and proposes cancelling overtaken tickets, marking duplicates,
+  moving loose tickets into the project they advance, and creating a project
+  where enough loose tickets share a bounded outcome; flags tickets stuck in
+  review or on hold; and reports drift from the ticket and project format specs.
+  Applies only what the user approves in one batch confirm, through this
+  plugin's `linear-ops` agent, and comments on every ticket it changes. Does not
+  use cycles.
+argument-hint: '[team key, project name, or repo/area label; empty for the whole team]'
 allowed-tools:
+  - mcp__linear-server__list_teams
   - mcp__linear-server__list_issues
-  - mcp__linear-server__list_cycles
   - mcp__linear-server__get_issue
   - mcp__linear-server__list_comments
   - mcp__linear-server__list_issue_statuses
   - mcp__linear-server__list_issue_labels
-  - mcp__linear-server__save_issue
   - mcp__linear-server__list_projects
   - mcp__linear-server__get_project
-  - mcp__obsidian-mcp__search_notes
-  - mcp__obsidian-mcp__read_multiple_notes
   - Read
-  - Grep
-  - Bash(ndr *)
-  - Skill
+  - Agent
 ---
 
 # groom
 
 ## Overview
 
-Run the weekly grooming sweep for a team Linear workspace (team `TEAM`, two collaborators). Read-mostly: scan the active cycle and backlog, optionally cross-reference ndr atoms and recent vault session notes, produce a punch list grouped by action bucket. Write the punch list to this cycle's recurring grooming child issue as the cycle log (the shared team artifact). The user reviews and applies any approved transitions manually via the `linear` skill.
+One sweep over a team's open tickets, ending in one batch confirm. Groom
+reads, judges and proposes. The user approves. `linear-ops` writes.
 
-The bet: classification is mechanical (rule-based) and tedious, so the skill does it. Prioritization is judgment, so the user does it.
+Six jobs, in the order they are reported:
 
-## Inputs (load-bearing constants)
+| Job | Proposes | Applied on approval |
+|---|---|---|
+| **Overtaken** | Cancel a ticket whose work is done elsewhere or no longer matters | yes |
+| **Duplicates** | Mark a ticket a duplicate of the one that survives | yes |
+| **Re-home** | Move a loose ticket into the project it advances | yes |
+| **New project** | Create a project for 3+ loose tickets sharing a bounded outcome | yes, after a short confirm |
+| **Stuck** | Nothing: list `In Review` / `On Hold` tickets untouched 14+ days | no, flag only |
+| **Format drift** | Nothing yet: counts and examples against the specs | only after discussion |
 
-- **Linear team:** `TEAM` — substitute your team key. Single-team workspace.
-- **Grooming log anchor:** a recurring issue serves as the template; each cycle spawns a child issue (e.g. `TEAM-128`). The punch list is written to that child as the cycle log. This skill does NOT read the recurring template's body — the grooming procedure is encoded in this skill, not in Linear.
-- **Vault project root:** `~/Loose Ends/Projects/<project>/` — adjust to your vault layout. Skip the vault-unfiled bucket if you don't keep a vault.
-- **ndr atoms root:** `~/Loose Ends/Decisions/` — filter to atoms whose `project:` frontmatter names the repo being groomed (from the tickets' repo label). Skip the NDR-moot bucket if you don't use the external `ndr` plugin.
-- **Cycle cadence:** weekly, per your Linear workspace settings. Examples in this skill assume Thu→Wed — cycle closes Wed EOD, the new cycle starts Thursday, and grooming runs Thursday morning.
-- **Issue shape spec:** `../../references/issue-shape.md` (plugin reference). Defines what counts as a well-formed ticket; `../../references/issue-body.md` defines the body it points at. Load both when classifying for the Missing-fields, Ticket-drift or NDR-moot buckets.
-- **Project description spec:** `../../references/project-description.md` (plugin reference). Defines the name rule and the description's sections. Load when classifying for the Project-drift bucket.
-- **Layer policy:** `../../references/layer-policy.md` (plugin reference). Defines the active layers (project / milestone / issue / cycle), the one-level subissue rule, the default-off ones (epic, initiative), and the legal states for a ticket. Load when flagging orphans (project, no milestone, in cycle) or unhomed tickets (no project, no repo or area label) or evaluating whether a proposed parent ticket earns its keep.
+## Inputs
+
+- **Team:** a team key in the argument. With none, use the only team
+  `list_teams` returns, or ask when there are several. One team per run.
+- **Scope** (optional): a project name or a repo or area label in the
+  argument. Resolve it with `list_projects` or `list_issue_labels`; when it
+  matches both or neither, ask. The team is the scope's team. No scope means
+  the whole team.
+- **Specs** (plugin references, read when the job needs them):
+  - `../../references/layer-policy.md`: the project picker (`ndr:81zdt0`).
+    Re-home and New project follow it.
+  - `../../references/project-description.md`: the name rule and description
+    shape for a new project, and the project half of Format drift.
+  - `../../references/issue-shape.md` and `../../references/issue-body.md`:
+    the ticket half of Format drift, per *What the text check covers*.
+  - `../../references/mcp-gotchas.md`: passed to every `linear-ops` dispatch.
 
 ## Procedure
 
-1. **Locate the log issue.** If an argument was passed (e.g. `TEAM-128`), use that. Otherwise, query Linear for the most recently updated open issue in team `TEAM` matching the grooming-recurrence pattern (title contains "groom" OR label `grooming`). Confirm with the user before writing — one-line prompt, e.g. "Write log to TEAM-128?".
-2. Pull active cycle issues via `mcp__linear-server__list_cycles` + `list_issues` filtered by the current cycle. **Resolve the current cycle's numeric name (e.g. `"2"`) via `list_cycles({type: "current"})` first, then pass that to `list_issues({cycle: "2"})` — `cycle: "current"` silently returns `[]`.** See `references/mcp-gotchas.md` § 1 for the failure mode and other Linear MCP gotchas. Capture state, priority, `updatedAt`, blocker links, and `assignee`.
-3. Pull backlog issues by team (`TEAM`), with or without a project (`ndr:81zdt0`). Sort by `updatedAt` descending. Capture `assignee` on each.
-3a. **Build a per-person WIP map.** From the cycle issues pulled in step 2, group by assignee: how many tickets per person are in progress / todo / unassigned. Keep it lightweight — count, not capacity math. Use this to inform pull-in recommendations: flag pull-in candidates as "ready for anyone" (unassigned, no blockers) vs "blocked on @person" (blocked by a ticket assigned to a specific person). Surface the WIP map in the output (see Output format below).
-4. Classify each ticket into exactly ONE bucket per the taxonomy below. Precedence when multiple criteria match: **NDR-moot > Missing fields > Stale > Push-out > Pull-in**.
-5. For tickets whose body or title references `ndr:<atom-id>`, `ndr:#<slug>`, or `ndr:<area/topic>`, dispatch the `ndr:decisions` skill to resolve the supersession head. Flag any whose referenced atom has been superseded as `NDR-moot`. (Skip this step without the external `ndr` plugin.)
-6. Search the vault project root for working-session notes touched in the last 7 days. Surface any work items mentioned in those notes but not represented by a Linear ticket as `Vault-unfiled` candidates. (Skip this step without a vault.)
-4a. **Check ticket text.** Compare each open ticket's title and body against *What the text check covers* in `../../references/issue-shape.md`: the title and the aim on every ticket, the rest only at status `Todo` or beyond. `list_issues` can truncate a description, so `get_issue` any ticket at `Todo` or beyond before judging its body. A ticket with any finding also goes in `Ticket drift`, whatever action bucket step 4 gave it.
-6a. **Check project descriptions.** `list_projects` for the team, keep the projects whose status type is `planned` or `started`, and `get_project` each one: `list_projects` truncates the description. Compare each against `../../references/project-description.md` and put a project with any finding in `Project drift`. Backlog, completed and canceled projects are not checked; a backlog project is checked once it is promoted.
-7. Format the punch list per the output format below. Emit to chat.
-8. **Write the cycle log.** Replace the log issue's body with the formatted punch list (cycle header + buckets). Skip this step if step 1 found no candidate — warn the user instead.
+### 1. Pull
 
-## Buckets (load-bearing taxonomy)
+`list_issue_statuses` for the team, then `list_issues` for every open ticket:
+state type `backlog`, `unstarted` or `started`, paging until `hasNextPage` is
+false. Drop `Parked` unless the user asked to include it. Also pull Done and
+Canceled tickets updated in the last 90 days as evidence for Overtaken, and
+`list_projects` with each project's status.
 
-A ticket lands in exactly one bucket per session. Precedence when multiple match: **NDR-moot > Missing fields > Stale > Push-out > Pull-in**.
+Pull the whole team even with a scope: the scope limits which tickets are
+judged, not what is read, so evidence and duplicate matches outside it still
+count.
 
-| Bucket | Criteria |
+Request only the fields the pass needs: id, title, status, project, labels,
+`updatedAt`, `createdAt`. `list_issues` can truncate a description, so the
+reading pass fetches a body with `get_issue` only when a judgment needs it.
+
+### 2. Read and classify
+
+Dispatch one read-only subagent (`model: sonnet`) with the ticket list, the
+project list, the evidence tickets and the spec paths. Brief it to write its
+candidates to a file in the session scratchpad and reply with the path. On a
+runtime without subagents, do this pass inline.
+
+Rules for each job:
+
+- **Overtaken:** a proposal names its evidence: a Done or Canceled ticket
+  covering the same work, or a named tool, service or plan that the
+  repository, a newer ticket or a decision shows was dropped. No evidence, no
+  proposal. Age alone is never evidence.
+- **Duplicates:** two open tickets asking for the same outcome. The survivor
+  is the one with more detail, or the older one when equal. A near-duplicate
+  that differs in scope is not a duplicate; mention it under the pair only if
+  useful.
+- **Re-home:** a ticket with no project, where picker rule 2 names a project:
+  the ticket advances that project's bounded outcome, or it is a bug in that
+  project's own work. A chore or unrelated bug with a repo or area label is
+  already homed (`ndr:81zdt0`); leave it. A ticket with neither a project nor
+  a repo or area label is **unhomed**: propose a project if the picker names
+  one, otherwise propose the label.
+- **New project:** 3 or more loose tickets that share a bounded outcome with
+  an end. A pile of chores in one area is not a project; it stays label-homed.
+  Only `planned` and `started` projects count as existing homes.
+- **Stuck:** state `In Review` or `On Hold`, `updatedAt` older than 14 days.
+  Record what it seems to wait on: a linked PR, a blocking ticket, or
+  "unclear".
+- **Format drift:** two halves. **Ticket drift** checks open tickets per
+  *What the text check covers* in `issue-shape.md`. **Project drift** checks
+  `planned` / `started` projects against `project-description.md`. Count tickets and projects per finding, and keep
+  2–3 examples per finding.
+
+**With a scope**, only in-scope tickets (in the project, or carrying the
+label) get proposals and flags, with these adjustments:
+
+- **Duplicates:** an in-scope ticket can pair with one outside the scope. The
+  row says so, since approving it may change the outside ticket.
+- **Re-home:** a project scope looks team-wide for loose tickets that advance
+  that project. A label scope proposes a project only for its own loose
+  tickets.
+- **New project:** a label scope only, from its own loose tickets. A project
+  scope already has its home.
+- **Project drift:** a project scope checks that project only. A label scope
+  skips it.
+
+A ticket gets at most one of Overtaken, Duplicates, Re-home, New project, in
+that precedence. Stuck and Format drift are independent of those.
+
+### 3. Propose
+
+Read the candidates file. Open with the scope (the team, or the project or
+label), then present one numbered list per job, skipping empty
+jobs. Each row:
+
+```
+1. **TEAM-N** — <title>
+   → <proposed change>  ·  <evidence or reason, one line>
+```
+
+A New project row names the proposed project (per the name rule in
+`project-description.md`), its outcome in one sentence, and its tickets.
+Stuck rows carry what the ticket waits on. Format drift is a short summary:
+
+```
+Format drift: 41 tickets in the old shape (Why now, Done when), 6 with a title
+prefix; 3 projects missing Problem. Examples: TEAM-N, TEAM-N, P-TEAM-N.
+```
+
+Then ask once for the batch decision. Accept "all", job-level answers ("drop
+Re-home"), and item exclusions ("all except 4 and 9"). Ask about Format drift
+separately: update now, only `Todo` and beyond, as each is touched, or leave.
+
+### 4. Confirm new projects
+
+For each approved New project, draft the description to
+`project-description.md` from its tickets. The Request block reads
+`Source: grouped from existing tickets by pm:groom on <date>` and lists them.
+Mark anything inferred `(inferred)`. Show *Problem* and *Done when* and ask
+the user to confirm or correct them before the create.
+
+### 5. Apply
+
+Dispatch `linear-ops` once per write, with this plugin's
+`references/mcp-gotchas.md` path or content. Pass only what the user
+approved.
+
+| Job | `linear-ops` operation |
 |---|---|
-| **Pull-in** | Not in active cycle, no blockers, has acceptance criteria in description (`## Acceptance criteria`, or `## Done when` on a ticket still in the old shape), priority ∈ {urgent, high} |
-| **Push-out** | In active cycle, blocked OR needs spec OR missing acceptance criteria |
-| **Stale** | Backlog, no updates in >14 days, priority ∈ {low, none} |
-| **Missing fields** | Per `references/issue-shape.md` #3–5, plus unhomed: any required field absent (no priority, unhomed — no project and no repo or area label, no surface label, no type label) |
-| **NDR-moot** | References a superseded ndr atom (confirmed via the `ndr:decisions` skill) |
-| **Vault-unfiled** | Work named in vault session notes (last 7 days) with no corresponding ticket |
-| **Ticket drift** | A ticket whose title or body departs from `references/issue-body.md`, per the audit in `references/issue-shape.md` |
-| **Project drift** | A Planned or In Progress project (not a ticket) whose description departs from `references/project-description.md` |
+| Overtaken | `transition` to `Canceled` |
+| Duplicates | `link` with `duplicateOf` only, never with `state` (`mcp-gotchas.md` §4) |
+| Re-home | `update` with `project`, or with the repo or area label for an unhomed ticket |
+| New project | `create-project`, then one `update` per ticket |
+| Format drift | `update` with a rewritten body the user approved, per ticket |
 
-`Ticket drift` sits outside the precedence: it is about how a ticket is written, not what to do with it, so a ticket can be in one action bucket and in `Ticket drift` too. The findings, each named in the row:
+After each change, dispatch a `comment` on that ticket, one line in the form
+`groom: <change> — <reason>`, e.g. `groom: canceled — overtaken by TEAM-N,
+which shipped the same retry`. A new project gets no comment; its tickets'
+re-home comments name it.
 
-- **Title prefix:** the title starts with an `Area:` prefix, a conventional-commit prefix, or a `D#` marker. Any status.
-- **No aim:** the body's first non-empty line is a heading, or the body is empty. Any status.
-- **Old shape:** at `Todo` or beyond, the body carries a retired heading: `## Why now`, `## Sketch`, `## Done when` or `## Context`. Report this one finding and nothing else about the body; the fix is a rewrite.
-- **Unknown heading:** at `Todo` or beyond, a `##` heading the spec does not define. A breakdown parent's `## Not yet specified` and a `chart:map` ticket's map sections are exempt.
-- **No acceptance criteria:** at `Todo` or beyond, no `## Acceptance criteria` section.
-- **Open questions:** at `Todo` or beyond, an `## Open questions` section is still present.
-- **Approach without a basis:** at `Todo` or beyond, an `## Approach` bullet with none of `Checked:`, `Preference:` or `Not checked:`.
+**Structural fallback:** where no `linear-ops` agent is registered (Codex),
+read this plugin's `agents/linear-ops.md` and follow it literally, inline. If
+that file is unreadable, stop and hand the approved list to the user to apply.
 
-The form an acceptance criterion takes (plain statement, EARS sentence, Given / When / Then) is the author's call and is never a finding.
+### 6. Report
 
-`Project drift` holds projects, so it sits outside the ticket precedence. A project lands there on any of these findings, and the row names each one:
-
-- **Missing:** a required part is absent: `## Problem`, `## Done when`, `## Scope`, or the Request block. The API returns that block as `>>> Request`.
-- **Unknown heading:** a `##` heading the spec does not define, such as `## Outcome` or `## Timing`.
-- **Unlabeled open question:** an *Open questions* entry that does not lead with **Blocking**, **Unverified** or **Not blocking**.
-- **Name:** the name is not in title case as the spec defines it.
-
-## Output format
-
-Emit one markdown section per bucket. Skip empty buckets. Each row:
-
-```
-- **TEAM-N** — <title>
-  - Proposed: <action>
-  - Why: <one-line rationale>
-```
-
-For `Vault-unfiled`, substitute the note name for `TEAM-N`:
-
-```
-- **<vault-note-name>** — <work item phrase>
-  - Proposed: open ticket via `linear` with acceptance criteria
-  - Why: <one-line rationale>
-```
-
-For `Ticket drift`, one row per ticket:
-
-```
-- **TEAM-N** — <title>
-  - Drift: <each finding, e.g. old shape (Why now, Done when); title prefix>
-  - Proposed: rewrite to `references/issue-body.md`
-```
-
-For `Project drift`, one row per project:
-
-```
-- **<project name>** (P-TEAM-N)
-  - Drift: <each finding, e.g. missing Problem, Request; unknown: Outcome>
-  - Proposed: rewrite to `references/project-description.md`
-```
-
-End with a WIP summary by person:
-
-```
-Current cycle: N tickets total.
-  @you: X in progress, Y todo
-  @other: X in progress, Y todo
-  Unassigned: Z (ready for anyone)
-```
-
-## Cycle log body (written to Linear in step 8)
-
-The log body written to the recurring grooming child issue mirrors the chat output, prefixed with a cycle header:
-
-```markdown
-# Grooming — cycle YYYY-MM-DD → YYYY-MM-DD
-
-Reviewed N tickets (C in cycle, B in backlog).
-
-WIP: @you X/Y (in progress/todo) · @other X/Y · Unassigned Z
-
-## Pull-in candidates
-
-- ...
-
-## Push-out candidates
-
-- ...
-
-(empty buckets omitted)
-```
-
-Replace-on-write each run. Rerunning the same week overwrites with the latest sweep.
+A short summary in chat: the scope, counts applied per job, anything `linear-ops`
+returned under `## Discrepancies` or `blocked`, the Stuck list, and the Format
+drift decision. The ticket comments are the durable record; groom writes no
+log issue or document.
 
 ## Rules
 
-- **Never apply state transitions, never close tickets.**
-- **Never edit a project.** `Project drift` reports; the rewrite is the user's call.
-- **Never edit groomed ticket bodies.** The grooming log issue (located in step 1) is the one exception — its body IS this skill's output destination.
-- **Skip urgent-priority tickets** — those are handled live, not in weekly grooming.
-- **Skip projects not assigned to the team.**
-- **Always flag the current cycle load** before proposing pull-ins.
-- **Do not re-classify a ticket the user moved during the session** — assume the move was deliberate.
-- **Confirm the log issue ID with the user** before writing in step 8.
+- **Nothing changes without the batch confirm.** Apply exactly what was
+  approved, and stop on a `blocked` result rather than retrying with a guess.
+- **Never set `Parked`, and skip `Parked` tickets** unless the user asks to
+  include them. Parked is the user's own "not now".
+- **Never close on age alone.** Overtaken needs evidence; Stuck is flag-only.
+- **Never re-classify a ticket the user changed during the session.**
+- **Never edit a project's existing description.** Project drift is reported;
+  a rewrite happens only when the user asks for one.
+- **Skip urgent-priority tickets** for Overtaken and Duplicates: they are
+  handled live.
 
 ## Composes with
 
-- **`linear`** (the user-level skill, when installed) — the user applies any approved transitions via this skill after reviewing the punch list. Do not call it from within `groom`.
-- **`ndr:decisions`** (external ndr plugin — ships from its own separate marketplace) — supersession-aware lookup. Dispatch when a ticket body or title contains an `ndr:` reference, to decide if the ticket belongs in the NDR-moot bucket. Optional: without it, skip the NDR-moot bucket.
-- **`vault-reader`** (external librarian setup) — optional for the vault-unfiled pass. Inline vault search is sufficient.
+- **`linear-ops`** (this plugin's agent): performs every write.
+- **`pm:intake`**: for a new project that needs a real gap check rather than a
+  grouping of tickets, stop and hand the cluster to intake instead.
+- **`pm:author`**: when a Format drift rewrite needs more than restructuring,
+  author re-shapes the ticket.

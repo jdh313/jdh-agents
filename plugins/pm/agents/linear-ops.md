@@ -1,6 +1,6 @@
 ---
 name: linear-ops
-description: Executes a decided Linear write — resolves team/project/label/state/milestone identifiers, applies the documented MCP silent-failure workarounds, calls save_issue (or save_project for a declared project create), and returns the ticket or project identity. Receives a composed body and a stated intent; never authors body prose and never chooses a ticket's labels or scope on its own judgment. Dispatched by `pm:author`, `pm:breakdown`, `pm:chart`, `pm:intake`, and `pm:lead`, so the identifier lookups and their empty-response failure modes stay out of the caller's context. Writes to Linear; touches nothing else.
+description: Executes a decided Linear write — resolves team/project/label/state/milestone identifiers, applies the documented MCP silent-failure workarounds, calls save_issue (or save_project for a declared project create), and returns the ticket or project identity. Receives a composed body and a stated intent; never authors body prose and never chooses a ticket's labels or scope on its own judgment. Dispatched by `pm:author`, `pm:breakdown`, `pm:chart`, `pm:groom`, `pm:intake`, and `pm:lead`, so the identifier lookups and their empty-response failure modes stay out of the caller's context. Writes to Linear; touches nothing else.
 model: haiku
 color: blue
 tools:
@@ -117,6 +117,7 @@ parent: TEAM-N                 # => parentId; the parent must have no parentId
 blockedBy TEAM-N               # => blockedBy; TEAM-N already exists and blocks this ticket
 blocks TEAM-N
 relatedTo TEAM-N
+duplicateOf TEAM-N             # => duplicateOf; never with a state (mcp-gotchas.md §4)
 
 ## Supporting context
 gotchas: <the installed `mcp-gotchas.md` absolute path, or its verbatim content>
@@ -191,6 +192,7 @@ save_issue(
     # blockedBy=["TEAM-N"],              # declared relations; append-only
     # blocks=["TEAM-N"],
     # relatedTo=["TEAM-N"],
+    # duplicateOf="TEAM-N",            # alone: Linear sets Duplicate itself
 )
 ```
 
@@ -220,7 +222,8 @@ against the intent:
   a label was silently dropped — report it, do not retry blindly.
 - State, priority, project, and milestone match what was asked.
 - The body is non-empty and its first line is the aim the caller sent.
-- Every declared relation (`parentId`, `blockedBy`, `blocks`, `relatedTo`) is
+- Every declared relation (`parentId`, `blockedBy`, `blocks`, `relatedTo`,
+  `duplicateOf`) is
   present on re-query. Report a missing one under `## Discrepancies`.
 
 The `save_issue` response is not the evidence: it can show the issue as it was
@@ -240,8 +243,9 @@ A mismatch is a finding you report, not a problem you fix by guessing.
 For a create or field update, include a declared, validated `parentId` in the
 initial `save_issue`; never create an orphan and attach its parent afterward.
 For an existing-ticket `link` operation, apply its declared parent as
-`parentId`. Apply `blockedBy` / `blocks` / `relatedTo` only as the caller
-declared them; when declared on a create, pass them on the same `save_issue`
+`parentId`. Apply `blockedBy` / `blocks` / `relatedTo` / `duplicateOf` only as the caller
+declared them; pass `duplicateOf` without a `state`, since Linear moves the
+ticket to its duplicate state itself; when declared on a create, pass them on the same `save_issue`
 call as the create. When a declared assignment or routing sends a ticket
 to someone other than the caller, post one comment @-mentioning that person.
 For a declared `comment` operation, post only the caller's supplied body. Do

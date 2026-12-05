@@ -1,7 +1,7 @@
 {
   "name": "pm",
-  "version": "0.21.0",
-  "description": "PM helpers for team Linear workflows. Skills for request intake (an incoming request or an idea of your own, scored for gaps, then shaped into a Linear project and routed to ticketing), a PM-mode planning session (read the real state, slice work into cold-handoff tickets, confirm every write), single-ticket authoring (a short shaping interview, body composed to the shared issue-body spec), the weekly grooming loop (per-person WIP), plan-to-tickets breakdown (assignee-aware), chart-first mapping of efforts too large to plan in one session, questionnaires that pull a blocking decision out of someone else's head, and end-of-cycle retro notes (attribution + Linear-first output). Ships the linear-ops agent and the Linear MCP gotchas reference; composes with the user-level linear skill when installed; ndr and librarian integrations are optional externals.",
+  "version": "0.22.0",
+  "description": "PM helpers for team Linear workflows. Skills for request intake (an incoming request or an idea of your own, scored for gaps, then shaped into a Linear project and routed to ticketing), a PM-mode planning session (read the real state, slice work into cold-handoff tickets, confirm every write), single-ticket authoring (a short shaping interview, body composed to the shared issue-body spec), a backlog cleanup sweep (prune, dedupe, re-home, batch-confirmed), plan-to-tickets breakdown (assignee-aware), chart-first mapping of efforts too large to plan in one session, questionnaires that pull a blocking decision out of someone else's head, and end-of-cycle retro notes (attribution + Linear-first output). Ships the linear-ops agent and the Linear MCP gotchas reference; composes with the user-level linear skill when installed; ndr and librarian integrations are optional externals.",
   "author": {
     "name": "Jacob Hoehler"
   },
@@ -24,8 +24,8 @@
   ],
   "interface": {
     "displayName": "PM",
-    "shortDescription": "Weekly grooming, breakdown, and cycle retros for Linear",
-    "longDescription": "PM helpers for team Linear workflows — weekly backlog grooming with per-person WIP, plan-to-tickets breakdown into assignee-aware vertical slices, and end-of-cycle retro notes with attribution and Linear-first output.",
+    "shortDescription": "Backlog grooming, breakdown, and cycle retros for Linear",
+    "longDescription": "PM helpers for team Linear workflows — a backlog cleanup sweep that prunes, dedupes and re-homes tickets on one batch confirm, plan-to-tickets breakdown into assignee-aware vertical slices, and end-of-cycle retro notes with attribution and Linear-first output.",
     "developerName": "Jacob Hoehler",
     "category": "Productivity",
     "capabilities": [
@@ -34,7 +34,7 @@
       "Interactive"
     ],
     "defaultPrompt": [
-      "Groom the backlog for this cycle."
+      "Groom the backlog."
     ]
   }
 }

@@ -10,8 +10,7 @@ description: >-
   heads before slicing, conforms each ticket body to
   `references/issue-body.md`, and publishes in dependency order via the linear
   plugin with native Linear blocks/blocked-by relations.
-  Slices land in Backlog with default priority — cycle assignment is
-  `pm:groom`'s job.
+  Slices land in Backlog with default priority.
 argument-hint: "[source — TEAM-N ticket, vault note path, ndr:atom-id, file path; falls back to conversation]"
 allowed-tools:
   # Linear — read-side only; every write goes through the `linear-ops` agent
@@ -185,7 +184,7 @@ Granularity right? Dependencies correct? Anything to merge or split? Anyone to p
 - **Never mutate existing tickets' content** — only create new ones and (when the source is a `TEAM-N` parent ticket) attach child relations. **One carve-out: the parent's `## Not yet specified` section**, which this skill owns end-to-end — writing patches while charting, clearing them as they graduate. Nothing else in the parent body is breakdown's to touch, and no *slice* body ever is.
 - **Confirm before publishing.** Show the user the final ordered list once more before any ticket is created. Publishing is the only destructive step in this skill.
 - **Decision-type slices** get the acceptance criterion `decision captured and linked here`. After the call is made, recommend the `ndr:capture-decision` skill if the ndr plugin is present.
-- **Cycle assignment is not breakdown's job.** Slices land in Backlog. `pm:groom` pulls them into a cycle later.
+- **Scheduling is not breakdown's job.** Slices land in Backlog.
 - **Skip horizontal-slice anti-patterns.** Never propose "do all schema work first, then all API work, then all UI work" as three slices — that's a layer-by-layer plan, not tracer bullets.
 - **Avoid file paths or code snippets in issue bodies.** They go stale. Exception: a prototype-derived snippet that encodes a decision more precisely than prose (state machine, schema, type shape) — inline the decision-rich parts only, with a note that it came from a prototype.
 
@@ -203,5 +202,5 @@ Granularity right? Dependencies correct? Anything to merge or split? Anyone to p
 - **`references/issue-body.md`** — body slots each published ticket conforms to.
 - **`references/issue-shape.md`** — required fields each published ticket carries.
 - **`references/layer-policy.md`** — milestone-assignment criteria; epic-parent earn-it rule; one-level subissue rule.
-- **`groom`** skill in this plugin — pulls breakdown's Backlog output into the cycle later.
+- **`groom`** skill in this plugin — later sweeps prune, dedupe and re-home the Backlog that breakdown fills.
 - **Project agent guidance** (`AGENTS.md` / `CLAUDE.md`) — repo conventions; the codebase shape that informs which layers a vertical slice touches.

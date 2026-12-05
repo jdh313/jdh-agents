@@ -325,13 +325,15 @@ parity claims:
   named a generic action and read identically once the tool name became
   "Linear" or "the vault" ("fetch via `mcp__linear-server__get_issue`" →
   "fetch it from Linear") — and were rewritten to name intent, following
-  `compass`. One was not. `groom`'s step 2 documents a specific Linear MCP
+  `compass`. One was not. `groom`'s step 2 documented a specific Linear MCP
   call-shape gotcha: `list_cycles({type: "current"})` must resolve the cycle's
   numeric name before it is passed to `list_issues({cycle: N})`, because
   passing `cycle: "current"` directly returns `[]` silently. Rewriting that
   would either drop the warning or assert a behavior for a Codex user's Linear
   access that nothing here has evidence for, so it is declared
-  `mcp-tool-reference` / `retained-unenforced` in the `linear` manner instead.
+  `mcp-tool-reference` / `retained-unenforced` in the `linear` manner instead. (2026-12-05: `groom` stopped using cycles
+  and lost that step; the loss stays declared for the same call-shape gotchas in
+  `references/mcp-gotchas.md` and `linear-ops`.)
 - `shake-tune`: the skill's `argument-hint` and `allowed-tools` are stripped,
   and five analyzer agents — `axes-map`, `belt`, `excitate`, `shaper`,
   `vibration` — project as inferred Codex role procedures. Disposition:

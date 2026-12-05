@@ -1,8 +1,8 @@
 # Issue shape
 
 What a well-formed ticket carries **around** its body: the fields that must be
-set for it to be workable. Source of truth for the Missing-fields bucket in
-`pm:groom`.
+set for it to be workable. Source of truth for the fields
+`pm:breakdown` sets on each slice.
 
 The title and the body are `issue-body.md`. Defers to the user-level `linear` skill, when installed, for
 label values, priority semantics, and status flow.
@@ -18,10 +18,10 @@ A ticket is "well-formed" when it has all six, with #2 met by a repo or area lab
 5. **Type label** — exactly one of `Bug`, `Feature`, `Improvement`, `Docs`, `Chore`, `Decision`, `Spike`
 6. **Body** — conforming to `issue-body.md`
 
-A ticket missing any of #3–5 lands in `pm:groom`'s Missing-fields bucket. A
-missing project is not a missing field; a ticket with neither a project nor a
-repo or area label is **unhomed** and lands there too. A ticket whose title or
-body departs from `issue-body.md` (#1, #6) lands in the Ticket-drift bucket.
+A missing project is not a missing field; a ticket with neither a project
+nor a repo or area label is **unhomed**, and `pm:groom` proposes a home for
+it. A ticket whose title or body departs from `issue-body.md` (#1, #6) is
+counted in `pm:groom`'s Ticket drift.
 
 ## What the text check covers
 
@@ -59,7 +59,8 @@ criterion is observable, and whether `## As found`, `## Constraints` or
 `## Approach` should have been written. Those are judgment. A Backlog ticket
 needs only a title and an aim, so nothing else about it is checked.
 
-**This is a review prompt, not a gate.** `pm:groom` proposes; a human applies.
+**This is a review prompt, not a gate.** `pm:groom` reports it; a rewrite
+happens only when the user decides on one.
 A ticket that cannot state its acceptance criteria is usually one whose scope
 is not yet settled — that is a finding worth surfacing, not a lint failure to
 block on.
@@ -77,7 +78,7 @@ block on.
 
 | Skill | Use |
 |---|---|
-| `pm:groom` | Missing-fields bucket checks #3–5 and flags unhomed tickets (no project and no repo or area label). Ticket-drift bucket checks #1 and #6 per *What the text check covers* above. |
+| `pm:groom` | Re-home proposes a project or a repo or area label for unhomed tickets. Ticket drift checks #1 and #6 per *What the text check covers* above. |
 | `pm:breakdown` | Sets #1–5 on each published slice (#2 per the `layer-policy.md` picker, else a repo or area label); composes the body per `issue-body.md`. |
 
 ## See also
