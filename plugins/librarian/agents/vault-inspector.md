@@ -13,6 +13,9 @@ tools:
   - Read
   - Glob
   - Grep
+targets:
+  pi:
+    tools: [read, bash, grep, find]
 ---
 
 # Vault Inspector

@@ -1,0 +1,19 @@
+schema: agentforge.package/v1
+id: librarian-pi
+defaults:
+  name: librarian-pi
+  version: 0.1.0
+  description: Experimental Pi package of the Librarian vault skills (capture, process, retrieve, maintain for an Obsidian vault); vault agent roles install separately as leaf artifacts; static packaging verified, no formal runtime acceptance.
+  author:
+    name: Jacob Hoehler
+  license: Apache-2.0
+  keywords: [pi-package, obsidian, knowledge-base, wiki, notes]
+artifacts:
+  - {type: skill, pattern: 'skills/*/SKILL.md'}
+targets:
+  pi:
+    payloads:
+      include:
+        - {source: references/}
+        - {source: pi/README.md}
+        - {source: pi/runtime.md}

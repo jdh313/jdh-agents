@@ -1,0 +1,42 @@
+{
+  "name": "librarian-pi",
+  "version": "0.1.0",
+  "description": "Experimental Pi package of the Librarian vault skills (capture, process, retrieve, maintain for an Obsidian vault); vault agent roles install separately as leaf artifacts; static packaging verified, no formal runtime acceptance.",
+  "keywords": [
+    "pi-package",
+    "obsidian",
+    "knowledge-base",
+    "wiki",
+    "notes"
+  ],
+  "pi": {
+    "extensions": [],
+    "skills": [
+      "./skills/base-add",
+      "./skills/catalog-evaluate",
+      "./skills/catalog-recheck",
+      "./skills/event-capture",
+      "./skills/experiment-review",
+      "./skills/experiment-start",
+      "./skills/meeting-followup",
+      "./skills/meeting-notes",
+      "./skills/meeting-restructure",
+      "./skills/note-capture",
+      "./skills/note-cleanup",
+      "./skills/note-suggester",
+      "./skills/savings-goal-add",
+      "./skills/term",
+      "./skills/vault-inspect",
+      "./skills/wiki-create",
+      "./skills/wiki-graduate",
+      "./skills/wiki-query",
+      "./skills/wiki-refresh"
+    ],
+    "prompts": [],
+    "themes": []
+  },
+  "author": {
+    "name": "Jacob Hoehler"
+  },
+  "license": "Apache-2.0"
+}

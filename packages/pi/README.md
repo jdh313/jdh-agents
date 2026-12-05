@@ -7,6 +7,7 @@ what ships. Never hand-edit the generated package subdirectories.
 | Package | Source definition | Invocation |
 | --- | --- | --- |
 | EM | `plugins/em/PACKAGE.pi.yaml` | `/skill:em-scope`, `/skill:em-lead` |
+| Librarian | `plugins/librarian/PACKAGE.pi.yaml` | `/skill:wiki-query`, `/skill:vault-inspect`, and the other vault skills; roles install separately (see its `pi/README.md`) |
 | Workspaces | `plugins/workspaces/PACKAGE.pi.yaml` | `/skill:workspaces`; opt-in native jjx provider |
 | Software selection | `plugins/software-selection/PACKAGE.pi.yaml` | `/skill:software-selection`; current-source research, no vendor-specific tools required |
 
