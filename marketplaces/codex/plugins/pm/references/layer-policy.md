@@ -1,27 +1,26 @@
 # Linear layer policy
 
-What organizational layers the workspace uses (project, milestone, issue, subissue, cycle), what layers are deliberately off by default (initiative, epic / parent ticket), and the decision criteria for promoting work between layers. Source of truth for `pm:groom`, `pm:breakdown`, and `pm:retro` when they need to decide where a ticket sits.
+What organizational layers the workspace uses (project, milestone, issue, subissue), what layers are deliberately off by default (cycle, initiative, epic / parent ticket), and the decision criteria for promoting work between layers. Source of truth for `pm:groom` and `pm:breakdown` when they need to decide where a ticket sits.
 
 Companion to `references/issue-shape.md` (per-ticket structure). This file covers the layers **around** tickets; `issue-shape.md` covers what goes **inside** a ticket.
 
 ## Load-bearing rule
 
-**Three structural layers, one nesting level, one time-box.** Active layers:
+**Three structural layers, one nesting level, no time-box.** Active layers:
 
 1. **Project** — a bounded outcome with an end (e.g. a feature that ships, a migration that completes). Optional per ticket: a ticket with no project is legal, and ongoing work (bugs, chores, maintenance) has no project and is homed by a repo or area label plus a saved view (`ndr:81zdt0`).
 2. **Milestone** — a capability slice within the project with a "done as a unit" moment (e.g. `Auth perimeter`, `CI/CD from GitHub`, `Data Model`, `CRUD UI`). Linear orders these in the UI.
 3. **Issue** — the work unit, under its milestone when it has a project.
 4. **Subissue** — a child of an issue via Linear's native `parentId`, one level deep. Used when a ticket is split into session-sized children, and for the children of an earned parent (see below).
-5. **Cycle** — weekly time-box, orthogonal to scope.
-
 Inactive layers (default off):
 
+- **Cycle** — off. Work is ordered by state and priority, not committed to a weekly time-box (dropped 2026-12-05).
 - **Initiative** — deferred until there are ≥2 active projects.
 - **Epic / parent ticket** — earn-it only (see promotion criterion below). Default off.
 
 ## Why so few layers
 
-Industry consensus for small / solo teams: **too many layers create administrative bloat with no operational payoff.** The natural shape for a single-developer team is Linear's intended 3-layer model (Project → Milestone → Issue) plus the cycle time-box.
+Industry consensus for small / solo teams: **too many layers create administrative bloat with no operational payoff.** The natural shape for a single-developer team is Linear's intended 3-layer model (Project → Milestone → Issue). A solo worker who orders work by state and priority gets nothing from a weekly time-box but the overhead of rolling tickets between cycles.
 
 Layers above issue answer the question *"what scope group does this belong to?"* You only need as many of those as you actually slice along. A solo project typically slices along capability (auth, CI/CD, data model, CRUD UI) — that's milestone. Below issue, one level of subissues buys something flat siblings do not: a change that must merge as a unit but is too big for one implementation session stays visibly one change, with Linear's own progress roll-up on the parent. Deeper nesting (sub-sub-issues) adds tree depth without that payoff, so it stays off.
 
@@ -51,17 +50,13 @@ Entity slices (one milestone per domain entity) are the common alternative shape
 
 ### What goes in an issue
 
-Per `references/issue-shape.md`. The unit of work that ships in one or a few cycles, under its milestone when it has a project.
+Per `references/issue-shape.md`. The unit of work that ships in one or a few sessions, under its milestone when it has a project.
 
 ### When to split an issue into subissues
 
 Split when the change should merge together but spans several surfaces, or will not fit one implementation session. The original ticket becomes the parent; each child is sized to one session and linked with `parentId`. No earn-it test applies: the split is justified by size, not by the parent's own weight. Children inherit the parent's milestone. Order between children is expressed with `blocks` / blocked-by, and the parent's body names the merge order.
 
 One level only. A child that is itself too big gets split into more siblings under the same parent, or promoted to its own top-level issue when it no longer has to merge with the rest; never a grandchild. The reason is what reads the tree: Linear documents sub-issues one level deep (parent to direct children, with the parent's auto-close keyed to them), and integrations that walk sub-issues have been seen to drop grandchildren silently. A grandchild is a ticket that tooling can fail to find. Jira forbids children of sub-tasks outright, and ClickUp's own guidance is one level for most work.
-
-### What goes in a cycle
-
-The week's commit batch. Cycles are scope-agnostic — they pull from whichever milestones are active. A single cycle routinely spans 4–5 milestones; a single milestone routinely spans 3+ cycles.
 
 ### When to add a parent ticket (epic) — earn-it
 
@@ -92,13 +87,9 @@ When a second active project lands. Until then, deferred.
 
 ## Legal states for a ticket
 
-The orthogonal-axes mental model:
-
-- **Project + milestone + cycle** = actively committed (normal active state)
-- **Project + milestone, no cycle** = backlog (scoped, not yet pulled)
-- **Project, no milestone, no cycle** = parked in-project (known-deferred)
-- **No project + repo or area label, no milestone, in or out of cycle** = ongoing work (legal). Milestones live inside projects, so a no-project ticket has no milestone by construction and is not an orphan (`ndr:81zdt0`).
-- **Project, no milestone, in cycle** = ❌ orphan.
+- **Project + milestone** = scoped project work.
+- **Project, no milestone** = project work not yet sorted into a capability slice (legal).
+- **No project + repo or area label, no milestone** = ongoing work (legal). Milestones live inside projects, so a no-project ticket has no milestone by construction (`ndr:81zdt0`).
 - **No project and no repo or area label** = ❌ unhomed: neither a project nor a saved view finds it. `pm:groom`'s Re-home proposes a project or a label.
 
 ## Composes with
@@ -106,7 +97,6 @@ The orthogonal-axes mental model:
 - **`references/issue-shape.md`** — per-ticket structure.
 - **`pm:groom`** — Re-home and New project follow the project picker above; unhomed tickets get a proposed project or label.
 - **`pm:breakdown`** — when slicing a goal into tickets, decide milestone assignment per "What goes in a milestone" above. Default to existing milestones; only propose a new one if the slice is a genuinely new capability with a "done as a unit" moment.
-- **`pm:retro`** — cycle retros surface "did we honor the layer policy?" — any orphans landed, any nesting deeper than one level, any epic that earned its keep.
 
 ## See also
 
