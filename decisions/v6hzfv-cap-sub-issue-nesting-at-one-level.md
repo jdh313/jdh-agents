@@ -35,7 +35,7 @@ A parent's children never have children of their own. A child that is still too 
 
 - `linear-ops` refuses to set a parent that is itself a subissue, and says so rather than nesting further.
 - The `linear` skill flattens a deeper caller tree under the top parent, or promotes a branch, and reports which. (The `linear` plugin left this catalog on 2026-11-16: `linear-ops` moved to `pm`, and the `linear` skill is now user-level, outside this repo.)
-- `pm:retro` flags nesting deeper than one level as a layer-policy violation.
+- `pm:retro` flagged nesting deeper than one level as a layer-policy violation, until it was retired on 2026-12-05.
 
 ## Revisit if
 
