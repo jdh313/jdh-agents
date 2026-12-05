@@ -56,8 +56,9 @@ All optional; each step that uses one is skipped when it is absent.
 
 ## What it never does without asking in the same turn
 
-Push, open or comment on a PR, merge, write to a tracker, apply infra, or
-mutate anything outside the working copy.
+Push, open or comment on a PR, merge, write to a Fibery or GitHub Issues
+tracker, apply infra, or mutate anything outside the working copy. Linear
+writes need no approval.
 
 One tracker write is pre-authorized: invoking `em:lead` on a ticket moves that
 ticket to its in-progress state just before work on it begins. It never moves

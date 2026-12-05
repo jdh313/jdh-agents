@@ -57,9 +57,10 @@ These need the user's say-so **in the same turn**. Approval for one does not
 carry to the next.
 
 - push, open a PR, merge, or comment on a PR
-- any tracker write (state, body, comment, create), with one exception:
-  invoking `lead` on a ticket authorizes moving **that ticket** to its
-  in-progress state (step 3.4). Nothing else rides on that consent.
+- any Fibery or GitHub Issues write (state, body, comment, create), with one
+  exception: invoking `lead` on a ticket authorizes moving **that ticket** to
+  its in-progress state (step 3.4). Linear writes need no approval
+  (`references/trackers/linear.md`).
 - infra applies, cloud or production mutation
 - anything destructive; use `trash`, not `rm`
 
@@ -162,5 +163,6 @@ Then run the review fan-out and dispose of every finding, per the same file.
 
 Report the state: what landed (commits, files), how each `Done when` bullet is
 met, findings and their disposition, and the decisions captured. Then ask
-before pushing, opening a PR, or moving the ticket. Pushing and PR-opening are
+before pushing, opening a PR, or moving a non-Linear ticket; move a Linear
+ticket and report it. Pushing and PR-opening are
 always the user's to authorize.

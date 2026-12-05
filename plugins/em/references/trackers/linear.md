@@ -42,12 +42,11 @@ automation is wired, merging does that.
 ## Writes go through `linear-ops` when present
 
 If the `pm` plugin is installed, dispatch its `linear-ops` agent for every
-write so its identifier lookups and silent-failure workarounds apply. Every
-Linear write is outward-facing: confirm it with the user in the same turn. The
-one exception is `em:lead` marking the ticket it was invoked on as in
-progress; invoking it is the consent. That single-field write calls
-`save_issue` directly (pre-approved in `lead`) rather than dispatching
-`linear-ops`, which would cost a subagent for one field.
+write so its identifier lookups and silent-failure workarounds apply. Linear
+writes need no same-turn confirm: make the write and report it. Marking the
+ticket `em:lead` was invoked on as in progress is a single-field write that
+calls `save_issue` directly rather than dispatching `linear-ops`, which would
+cost a subagent for one field.
 
 ## A trap
 
