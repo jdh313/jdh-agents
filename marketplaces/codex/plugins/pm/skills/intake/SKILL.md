@@ -140,15 +140,14 @@ checklist's *Done means* is that end, written as the description's *Done
 when*; a request that cannot state one is the third row.
 
 For a project, read `../../references/project-description.md`, compose the
-name, summary, target date, and description it specifies, propose them in one
-block, then stop.
+name, summary, target date, and description it specifies, and show them in one
+block.
 
-**The project create is this skill's only Linear write, and it waits for
-explicit sign-off on the exact block shown.** Sign-off on the project covers
-the project. Every later write belongs to the route's skill and its own
-confirm gate.
+**The project create is this skill's only Linear write.** Make it right after
+showing the block, without waiting for sign-off. Every later write belongs to
+the route's skill.
 
-On sign-off, read the user-level `linear` skill, when installed, then dispatch
+To create it, read the user-level `linear` skill, when installed, then dispatch
 `linear-ops` (this plugin's agent) with a `create-project` intent block as its
 own definition specifies: the team, the `## Project` fields, the description
 verbatim as `## Body`, and this plugin's installed `references/mcp-gotchas.md`

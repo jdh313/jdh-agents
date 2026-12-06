@@ -20,10 +20,11 @@ not promises that Claude tools, roles, or hooks exist.
 ## Hard boundaries
 
 Require the user's approval **in the same turn**, separately for push,
-opening/commenting on a PR, merge, tracker writes, infra applies, cloud
-or production mutations, and destructive actions (prefer trash to rm).
-The only tracker exception: lead invoked on a named ticket authorizes
-that ticket's one-field in-progress transition just before work starts.
+opening/commenting on a PR, merge, Fibery or GitHub Issues writes, infra
+applies, cloud or production mutations, and destructive actions (prefer
+trash to rm). Linear writes need no approval. The only other tracker
+exception: lead invoked on a named ticket authorizes that ticket's
+one-field in-progress transition just before work starts.
 For an invoked milestone, this applies to its resolved tickets one at a
 time as each begins, not unrelated discovered work. Never move backwards
 or complete/cancel/close an issue. Permissions are not consent; Pi skill
@@ -71,4 +72,4 @@ metadata enforces none of these boundaries. Pass them to every child.
    recovery in that adapter, not an invented same-agent resume.
 8. Report files/revisions, criterion evidence, findings/dispositions,
    captured decisions and blocked checks. **Stop before push, PR, merge,
-   or any further tracker write.** Request separate same-turn approval.
+   or any further non-Linear tracker write.** Request separate same-turn approval.

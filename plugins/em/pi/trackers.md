@@ -51,7 +51,7 @@ as missing evidence. No blind retries of mutations: re-read to determine state.
   content-backed generic fallback and obtain user selection before delegation.
   If neither exists, report specialist unavailable and stop the write rather
   than claiming generic code workers provide its identifier/silent-failure
-  checks. Every such write still needs same-turn approval.
+  checks. Linear writes need no same-turn approval.
 - Just before the authorized named ticket's work begins, re-read its state and
   team, discover **that team's** statuses at write time, and select the started/
   in-progress state case-insensitively using returned names/type/IDs. Ambiguity:

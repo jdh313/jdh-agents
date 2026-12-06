@@ -97,9 +97,10 @@ When the source is a `TEAM-N` ticket, that ticket is the **parent**. Breakdown p
    - Any slice that should be `Decision` type rather than `Feature`?
    - Any slice to pre-assign? (Default is unassigned — either person can pick it up.)
 
-   Iterate until the user approves the breakdown.
+   Ask only the questions the source leaves genuinely open; otherwise publish
+   without waiting for approval. The user corrects slices in Linear afterward.
 
-6. **Confirm parent linking.** If the source was a `TEAM-N` ticket, every child is linked to it as its parent. State the intent, not the mechanism: **how** that link is expressed in the tracker is the `linear` skill's call, made against `references/layer-policy.md`. Confirm the parent ID once before publishing. If the source was vault/ndr/conversation, there is no parent to link — each child's aim line describes the goal directly (link to vault note or ndr atom if applicable).
+6. **Confirm parent linking.** If the source was a `TEAM-N` ticket, every child is linked to it as its parent. State the intent, not the mechanism: **how** that link is expressed in the tracker is the `linear` skill's call, made against `references/layer-policy.md`. Name the parent ID in the list you show. If the source was vault/ndr/conversation, there is no parent to link — each child's aim line describes the goal directly (link to vault note or ndr atom if applicable).
 
 7. **Publish in dependency order via `linear-ops`.** Save blockers first so children can reference real `TEAM-N` IDs in the Linear blocks/blocked-by relation. Each slice's `## Relations` declares `blockedBy <TEAM-N>` for every already-published slice it depends on — never `blocks` on a ticket that is already published — so every edge lands on the child's own create. **One dispatch per slice** — the agent takes a single intent block and returns a single ticket, so the loop is sequential: publish a slice, capture its returned `TEAM-N`, then name it in the next slice's `## Relations`. Compose each intent block as `linear-ops`'s own definition specifies (operation, team, fields, body, relations) and pass the body verbatim — the agent does not author prose, and anything you leave for it to fill in comes back blocked. For each slice:
 
@@ -173,7 +174,7 @@ Granularity right? Dependencies correct? Anything to merge or split? Anyone to p
 
 - **Creating-only during the breakdown operation.** breakdown spawns child slices; it does not close, transition, or rewrite existing tickets as it runs. The one exception is the parent's fog, covered in the next rule and in *The parent and its fog* (just under the Overview).
 - **Never mutate existing tickets' content** — only create new ones and (when the source is a `TEAM-N` parent ticket) attach child relations. **One carve-out: the parent's `## Not yet specified` section**, which this skill owns end-to-end — writing patches while charting, clearing them as they graduate. Nothing else in the parent body is breakdown's to touch, and no *slice* body ever is.
-- **Confirm before publishing.** Show the user the final ordered list once more before any ticket is created. Publishing is the only destructive step in this skill.
+- **No publish gate.** Show the final ordered list, then publish; do not wait for approval.
 - **Decision-type slices** get the acceptance criterion `decision captured and linked here`. After the call is made, recommend the `ndr:capture-decision` skill if the ndr plugin is present.
 - **Scheduling is not breakdown's job.** Slices land in Backlog.
 - **Skip horizontal-slice anti-patterns.** Never propose "do all schema work first, then all API work, then all UI work" as three slices — that's a layer-by-layer plan, not tracer bullets.

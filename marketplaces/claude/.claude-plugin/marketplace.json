@@ -138,7 +138,7 @@
     },
     {
       "name": "em",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "description": "Engineering-manager skills for executing tracked work, with no fixed lifecycle. `scope` scopes one ticket (fetch, ground in decisions, read the touched code, ask only the questions nothing else can answer) and stops at a brief. `lead` takes any work reference, checks from the ticket body whether it is already shaped, picks an execution shape (inline, one worker, parallel workspaces, test-first), dispatches, and verifies every result by diff before a pre-push stop. Tracker-agnostic: Linear, Fibery, and GitHub Issues through per-tracker adapters, selected by the reference form or a repo-local `.em.toml`. Pairs with the pm plugin, which shapes the tickets em executes.",
       "author": {
         "name": "Jacob Hoehler"
@@ -265,8 +265,8 @@
     },
     {
       "name": "pm",
-      "version": "0.23.0",
-      "description": "PM helpers for team Linear workflows. Skills for request intake (an incoming request or an idea of your own, scored for gaps, then shaped into a Linear project and routed to ticketing), a PM-mode planning session (read the real state, slice work into cold-handoff tickets, confirm every write), single-ticket authoring (a short shaping interview, body composed to the shared issue-body spec), a backlog cleanup sweep (prune, dedupe, re-home, batch-confirmed), plan-to-tickets breakdown (assignee-aware), chart-first mapping of efforts too large to plan in one session, questionnaires that pull a blocking decision out of someone else's head. Ships the linear-ops agent and the Linear MCP gotchas reference; composes with the user-level linear skill when installed; ndr and librarian integrations are optional externals.",
+      "version": "0.24.0",
+      "description": "PM helpers for team Linear workflows. Skills for request intake (an incoming request or an idea of your own, scored for gaps, then shaped into a Linear project and routed to ticketing), a PM-mode planning session (read the real state, slice work into cold-handoff tickets, write without a per-write confirm), single-ticket authoring (a short shaping interview, body composed to the shared issue-body spec), a backlog cleanup sweep (prune, dedupe, re-home, batch-confirmed), plan-to-tickets breakdown (assignee-aware), chart-first mapping of efforts too large to plan in one session, questionnaires that pull a blocking decision out of someone else's head. Ships the linear-ops agent and the Linear MCP gotchas reference; composes with the user-level linear skill when installed; ndr and librarian integrations are optional externals.",
       "author": {
         "name": "Jacob Hoehler"
       },

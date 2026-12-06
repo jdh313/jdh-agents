@@ -127,19 +127,14 @@ A question the user cannot answer yet is not dropped and not guessed: it goes
 in `## Open questions`, and the ticket is filed to Backlog.
 
 Infer without asking: the type and surface labels, the title, and the state.
-Say what you inferred at the confirmation step; a wrong guess is cheaper to
-correct there than to ask about three times.
+Say what you inferred when you show the ticket; a wrong guess is cheaper to
+correct after the write than to ask about three times.
 
-### 4. Compose and confirm
+### 4. Compose
 
 Show the complete ticket — title, labels, state, priority, and the full body —
-in one block, then stop.
-
-**Never publish without explicit sign-off.** No tool filter enforces this: the
-publish path is a subagent dispatch, and nothing structurally distinguishes an
-approved dispatch from an unapproved one. The rule holds because it is stated
-here. A ticket is outward-facing and lands in a shared workspace; the user sees
-it before Linear does.
+in one block, then publish it (step 5) without waiting for sign-off. The user
+corrects it in Linear afterward if anything is off.
 
 ### 5. Publish
 

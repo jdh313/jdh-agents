@@ -52,10 +52,11 @@ targets:
       ## Hard boundaries
 
       Require the user's approval **in the same turn**, separately for push,
-      opening/commenting on a PR, merge, tracker writes, infra applies, cloud
-      or production mutations, and destructive actions (prefer trash to rm).
-      The only tracker exception: lead invoked on a named ticket authorizes
-      that ticket's one-field in-progress transition just before work starts.
+      opening/commenting on a PR, merge, Fibery or GitHub Issues writes, infra
+      applies, cloud or production mutations, and destructive actions (prefer
+      trash to rm). Linear writes need no approval. The only other tracker
+      exception: lead invoked on a named ticket authorizes that ticket's
+      one-field in-progress transition just before work starts.
       For an invoked milestone, this applies to its resolved tickets one at a
       time as each begins, not unrelated discovered work. Never move backwards
       or complete/cancel/close an issue. Permissions are not consent; Pi skill
@@ -103,7 +104,7 @@ targets:
          recovery in that adapter, not an invented same-agent resume.
       8. Report files/revisions, criterion evidence, findings/dispositions,
          captured decisions and blocked checks. **Stop before push, PR, merge,
-         or any further tracker write.** Request separate same-turn approval.
+         or any further non-Linear tracker write.** Request separate same-turn approval.
 ---
 
 # lead
@@ -130,9 +131,10 @@ These need the user's say-so **in the same turn**. Approval for one does not
 carry to the next.
 
 - push, open a PR, merge, or comment on a PR
-- any tracker write (state, body, comment, create), with one exception:
-  invoking `lead` on a ticket authorizes moving **that ticket** to its
-  in-progress state (step 3.4). Nothing else rides on that consent.
+- any Fibery or GitHub Issues write (state, body, comment, create), with one
+  exception: invoking `lead` on a ticket authorizes moving **that ticket** to
+  its in-progress state (step 3.4). Linear writes need no approval
+  (`references/trackers/linear.md`).
 - infra applies, cloud or production mutation
 - anything destructive; use `trash`, not `rm`
 
@@ -235,5 +237,6 @@ Then run the review fan-out and dispose of every finding, per the same file.
 
 Report the state: what landed (commits, files), how each `Done when` bullet is
 met, findings and their disposition, and the decisions captured. Then ask
-before pushing, opening a PR, or moving the ticket. Pushing and PR-opening are
+before pushing, opening a PR, or moving a non-Linear ticket; move a Linear
+ticket and report it. Pushing and PR-opening are
 always the user's to authorize.

@@ -163,7 +163,7 @@ The user invokes with a loose idea.
 
 3. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** — the route is already clear, the whole journey small enough to plan in one sitting — you do not need a map. Stop and say so, and point at `pm:breakdown` instead.
 
-4. **Confirm the chart before publishing.** Show the destination, the tickets you can specify now (title, mode, type label, blocked-by), and the fog patches as a numbered list. Ask: is the destination right, is anything here actually out of scope, is any ticket really a fog patch (or vice versa). Iterate until the user approves. Publishing is the only destructive step in this skill.
+4. **Show the chart, then publish.** Show the destination, the tickets you can specify now (title, mode, type label, blocked-by), and the fog patches as a numbered list. Ask only what you genuinely cannot call (is the destination right, is something out of scope, is a ticket really a fog patch); otherwise publish without waiting for approval. The user corrects the map in Linear afterward.
 
    Before any `linear-ops` dispatch or literal procedure fallback, read the
    user-level `linear` skill, when installed, and supply this plugin's installed
@@ -209,7 +209,7 @@ The map is done when no open tickets remain and `## Not yet specified` holds not
 - **Chart questions, not work.** If you are about to write a ticket whose body describes something to *build*, it belongs to `pm:breakdown`, not here. The one exception is a `Chore` ticket that unblocks a decision.
 - **Do not pre-slice the fog.** A patch is coarser than a ticket and may graduate into several tickets, or none. The test is whether you can *state* the question now, not whether you can *answer* it now.
 - **The map never restates a decision.** One line and a link. The ticket and its ndr atom hold the detail.
-- **Confirm before publishing.** Show the chart once more before any issue is created.
+- **No publish gate.** Show the chart, then publish; do not wait for approval.
 
 ## Composes with
 
