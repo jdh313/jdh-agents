@@ -1,0 +1,28 @@
+{
+  "name": "pm-pi",
+  "version": "0.1.0",
+  "description": "PM workflows for Linear in Pi, using the connected MCP tools and inline linear-ops procedure.",
+  "keywords": [
+    "pi-package",
+    "project-management",
+    "linear"
+  ],
+  "pi": {
+    "extensions": [],
+    "skills": [
+      "./skills/pm-author",
+      "./skills/pm-breakdown",
+      "./skills/pm-chart",
+      "./skills/pm-groom",
+      "./skills/pm-intake",
+      "./skills/pm-lead",
+      "./skills/pm-to-questionnaire"
+    ],
+    "prompts": [],
+    "themes": []
+  },
+  "author": {
+    "name": "Jacob Hoehler"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,21 @@
+schema: agentforge.package/v1
+id: pm-pi
+defaults:
+  name: pm-pi
+  version: 0.1.0
+  description: PM workflows for Linear in Pi, using the connected MCP tools and inline linear-ops procedure.
+  author:
+    name: Jacob Hoehler
+  license: Apache-2.0
+  keywords: [pi-package, project-management, linear]
+artifacts:
+  - {type: skill, pattern: 'pi/skills/*/SKILL.md'}
+targets:
+  pi:
+    payloads:
+      include:
+        - {source: 'skills/*/SKILL.md', destination: workflows/}
+        - {source: agents/linear-ops.md}
+        - {source: references/}
+        - {source: pi/README.md}
+        - {source: pi/runtime.md}

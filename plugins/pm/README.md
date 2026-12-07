@@ -7,6 +7,9 @@
 
 PM helpers for solo or small-team development on a Linear workspace. Skills for backlog grooming, charting an effort you cannot yet see the end of, plan-to-tickets breakdown, and pulling a blocking decision out of someone else's head.
 
+For Pi, see the [standalone package and setup](../../packages/pi/pm/pi/README.md).
+Pi uses the same workflows with the inline `linear-ops` procedure.
+
 ## Premise
 
 On a solo or small-team project you act as your own project manager. The PM work splits into a few recurring shapes — backlog grooming, charting, plan decomposition — each with its own cadence. This plugin gives each shape a skill so the routine is consistent and the proposals are auditable. Linear writes go through the `linear-ops` agent without a per-write confirm; only `groom` waits for your batch approval.
