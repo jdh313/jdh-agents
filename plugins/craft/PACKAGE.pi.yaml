@@ -1,0 +1,22 @@
+schema: agentforge.package/v1
+id: craft-pi
+defaults:
+  name: craft-pi
+  version: 0.1.0
+  description: Craft interviews, domain modeling, and throwaway prototypes for Pi and PM Chart.
+  author:
+    name: Jacob Hoehler
+  license: Apache-2.0
+  keywords: [pi-package, engineering, interviewing, prototyping]
+artifacts:
+  - {type: skill, pattern: 'pi/skills/*/SKILL.md'}
+targets:
+  pi:
+    payloads:
+      include:
+        - {source: skills/grill/, destination: workflows/grill/}
+        - {source: skills/domain-modeling/, destination: workflows/domain-modeling/}
+        - {source: skills/grill-with-docs/, destination: workflows/grill-with-docs/}
+        - {source: skills/prototype/, destination: workflows/prototype/}
+        - {source: pi/runtime.md, destination: RUNTIME.md}
+        - {source: pi/README.md}

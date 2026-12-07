@@ -1,0 +1,26 @@
+{
+  "name": "craft-pi",
+  "version": "0.1.0",
+  "description": "Craft interviews, domain modeling, and throwaway prototypes for Pi and PM Chart.",
+  "keywords": [
+    "pi-package",
+    "engineering",
+    "interviewing",
+    "prototyping"
+  ],
+  "pi": {
+    "extensions": [],
+    "skills": [
+      "./skills/craft-domain-modeling",
+      "./skills/craft-grill-with-docs",
+      "./skills/craft-grill",
+      "./skills/craft-prototype"
+    ],
+    "prompts": [],
+    "themes": []
+  },
+  "author": {
+    "name": "Jacob Hoehler"
+  },
+  "license": "Apache-2.0"
+}

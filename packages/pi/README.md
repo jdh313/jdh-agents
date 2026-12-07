@@ -6,6 +6,7 @@ what ships. Never hand-edit the generated package subdirectories.
 
 | Package | Source definition | Invocation |
 | --- | --- | --- |
+| Craft | `plugins/craft/PACKAGE.pi.yaml` | `/skill:craft-grill`, `/skill:craft-domain-modeling`, `/skill:craft-grill-with-docs`, `/skill:craft-prototype`; see [Craft in Pi](craft/pi/README.md) |
 | EM | `plugins/em/PACKAGE.pi.yaml` | `/skill:em-scope`, `/skill:em-lead` |
 | Librarian | `plugins/librarian/PACKAGE.pi.yaml` | `/skill:wiki-query`, `/skill:vault-inspect`, and the other vault skills; roles install separately (see its `pi/README.md`) |
 | PM | `plugins/pm/PACKAGE.pi.yaml` | `/skill:pm-author`, `/skill:pm-groom`, and five other [Linear planning skills](pm/pi/README.md) |
@@ -47,6 +48,7 @@ From this repository, explicit local installation is:
 pi install "$PWD/packages/pi/workspaces"
 pi install "$PWD/packages/pi/em"
 pi install "$PWD/packages/pi/pm"
+pi install "$PWD/packages/pi/craft"
 pi install "$PWD/packages/pi/software-selection"
 ```
 
