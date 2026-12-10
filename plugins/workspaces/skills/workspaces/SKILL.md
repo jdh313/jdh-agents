@@ -54,8 +54,9 @@ targets:
       ```
 
       `jjx open <slug>` creates a workspace or resumes an intact existing one
-      untouched. It prints only the absolute path on stdout; informational
-      output goes to stderr. The path is `<repo>-spaces/<slug>`, a sibling of
+      untouched; a resume does not snapshot the checkout it is run from.
+      It prints only the absolute path on stdout; informational output goes
+      to stderr. The path is `<repo>-spaces/<slug>`, a sibling of
       the repo. It has full history and local files seeded from `.jjx.toml`
       (`[seed.copy]`, `[seed.link]`, `[seed.hooks]`; `.worktree-copy.toml` is
       legacy fallback), plus a best-effort git index shim. Review seed hooks
@@ -69,7 +70,14 @@ targets:
       - **`--from <revset>`:** uses an explicit local revision, such as
         `main@origin` or `trunk()`, without freezing caller work. `jjx` does
         no network I/O; run `jj git fetch` first only if a current remote base
-        is needed and network access is authorized.
+        is needed and network access is authorized. Errors on an existing
+        slug rather than resuming it; use `--onto` there.
+      - **`--onto <rev>`:** on a new slug, creates the workspace from `<rev>`
+        exactly as `--from` does. On an existing slug, rebases that
+        workspace's own commits onto `<rev>` (`jj rebase -b @`). Refuses,
+        moves nothing and exits non-zero when another workspace's working
+        copy sits on or above those commits. `<rev>` must name one commit
+        already in this repo; `jjx` never fetches.
       - **`--unique`:** creates a fresh workspace even when the slug exists,
         suffixing `-2`, `-3`, etc. Use for distinct checkouts per task.
       - Forking from a secondary workspace names the child
@@ -148,7 +156,8 @@ jjx open <slug>
 ```
 
 Creates the workspace, or **resumes** an existing intact one for that slug
-untouched — idempotent, safe to call again. Prints the workspace's absolute
+untouched — idempotent, safe to call again. Resuming does not snapshot the
+checkout you run it from. Prints the workspace's absolute
 path on stdout **and nothing else** (everything informational goes to
 stderr), so callers can capture stdout directly as the path:
 
@@ -176,7 +185,14 @@ sandbox broadly.
 - **`--from <revset>`** — base on an explicit revision instead (e.g.
   `main@origin`, `trunk()`), skipping the freeze. `jjx` does no network I/O:
   `--from main@origin` uses whatever `jj` already has locally, so run
-  `jj git fetch` first if the base needs to be current.
+  `jj git fetch` first if the base needs to be current. On a slug that already
+  has a workspace this is an error rather than a resume; use `--onto` there.
+- **`--onto <rev>`** — on a new slug, create the workspace from `<rev>`
+  exactly as `--from` does. On an existing slug, rebase that workspace's own
+  commits onto `<rev>` (`jj rebase -b @`). It refuses, moves nothing and exits
+  non-zero when another workspace's working copy sits on or above those
+  commits. `<rev>` must name one commit already in this repo; `jjx` never
+  fetches.
 - **`--unique`** — always create a distinct new workspace rather than
   resuming one, suffixing `-2`, `-3`, ... on a name collision. Use this for
   fan-out, where each subagent needs its own workspace even if a prior run
@@ -226,6 +242,7 @@ On this machine, Claude Code's `Agent` tool with `isolation: "worktree"`
 already routes through a `WorktreeCreate` hook straight to `jjx open`
 for jj repos — so that path also gives you an isolated checkout, no manual
 `jjx` call needed. Reach for the explicit workflow above when you need
-control over the base revision (`--from`) or explicit naming, or when
+control over the base revision (`--from`, or `--onto` to move an existing
+workspace) or explicit naming, or when
 orchestrating several workspaces by hand rather than through that tool
 parameter.
