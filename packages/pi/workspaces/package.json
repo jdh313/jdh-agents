@@ -1,6 +1,6 @@
 {
   "name": "workspaces-pi",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Opt-in native jjx workspace provider for Pi subagents, with retained checkout and jj registration.",
   "keywords": [
     "pi-package",

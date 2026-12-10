@@ -32,7 +32,8 @@ jjx open <slug>
 ```
 
 Creates the workspace, or **resumes** an existing intact one for that slug
-untouched — idempotent, safe to call again. Prints the workspace's absolute
+untouched — idempotent, safe to call again. Resuming does not snapshot the
+checkout you run it from. Prints the workspace's absolute
 path on stdout **and nothing else** (everything informational goes to
 stderr), so callers can capture stdout directly as the path:
 
@@ -60,7 +61,14 @@ sandbox broadly.
 - **`--from <revset>`** — base on an explicit revision instead (e.g.
   `main@origin`, `trunk()`), skipping the freeze. `jjx` does no network I/O:
   `--from main@origin` uses whatever `jj` already has locally, so run
-  `jj git fetch` first if the base needs to be current.
+  `jj git fetch` first if the base needs to be current. On a slug that already
+  has a workspace this is an error rather than a resume; use `--onto` there.
+- **`--onto <rev>`** — on a new slug, create the workspace from `<rev>`
+  exactly as `--from` does. On an existing slug, rebase that workspace's own
+  commits onto `<rev>` (`jj rebase -b @`). It refuses, moves nothing and exits
+  non-zero when another workspace's working copy sits on or above those
+  commits. `<rev>` must name one commit already in this repo; `jjx` never
+  fetches.
 - **`--unique`** — always create a distinct new workspace rather than
   resuming one, suffixing `-2`, `-3`, ... on a name collision. Use this for
   fan-out, where each subagent needs its own workspace even if a prior run
@@ -110,6 +118,7 @@ On this machine, Claude Code's `Agent` tool with `isolation: "worktree"`
 already routes through a `WorktreeCreate` hook straight to `jjx open`
 for jj repos — so that path also gives you an isolated checkout, no manual
 `jjx` call needed. Reach for the explicit workflow above when you need
-control over the base revision (`--from`) or explicit naming, or when
+control over the base revision (`--from`, or `--onto` to move an existing
+workspace) or explicit naming, or when
 orchestrating several workspaces by hand rather than through that tool
 parameter.
